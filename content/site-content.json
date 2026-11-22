@@ -4,7 +4,7 @@
     "name": "Enabled Analytics",
     "shortName": "EA",
     "url": "https://www.enabledanalytics.com",
-    "tagline": "Engineering-led solutions for critical business workflows",
+    "tagline": "Industry-specific Salesforce solutions, engineered to scale",
     "description": "Enabled Analytics is a hub of talented Salesforce experts dedicated to empowering your business. We deliver exceptional Salesforce Cloud services to help you achieve your goals.",
     "email": "info@enabledanalytics.com",
     "phone": "214 402 3125",
@@ -44,7 +44,7 @@
       "external": true
     },
     {
-      "title": "Engineering-led solutions for critical business workflows",
+      "title": "Industry-specific Salesforce solutions, engineered to scale",
       "text": "Helping customers at every touchpoint, process, and data",
       "href": "/contact"
     },
@@ -57,7 +57,7 @@
   "home": {
     "hero": {
       "eyebrow": "Salesforce Consulting Partner",
-      "title": "Engineering-led solutions for critical business workflows",
+      "title": "Industry-specific Salesforce solutions, engineered to scale",
       "lead": "Helping customers at every touchpoint, process, and data.",
       "primaryCta": {
         "label": "Get Started",

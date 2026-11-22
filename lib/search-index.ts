@@ -8,7 +8,7 @@ export type SearchEntry = { title: string; href: string; group: string; text: st
 /** Built on the server and passed to the client search dialog as plain data. */
 export function buildSearchIndex(): SearchEntry[] {
   const pages: SearchEntry[] = [
-    { title: "Home", href: "/", group: "Pages", text: "Engineering-led solutions for critical business workflows" },
+    { title: "Home", href: "/", group: "Pages", text: "Industry-specific Salesforce solutions, engineered to scale" },
     { title: "About Us", href: "/about", group: "Pages", text: "Mission, culture, Four E’s of Excellence" },
     { title: "Leadership", href: "/team", group: "Pages", text: "Co-Founders and Executive Team" },
     { title: "Services", href: "/services", group: "Pages", text: "Implementation & Transformation, Managed Support & Optimization, Forward-Deployed Engineering, Agentforce & Applied AI, How We Deliver" },

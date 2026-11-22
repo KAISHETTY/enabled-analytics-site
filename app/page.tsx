@@ -37,7 +37,7 @@ export default function HomePage() {
           <h1 className="max-w-[60rem] text-[clamp(2.1rem,4.2vw,4rem)] leading-[1.05] font-extrabold tracking-[-0.03em]">
             <SplitReveal
               delay={550}
-              parts={[{ text: "Engineering-led solutions", className: "block" }, { text: "for critical", className: "block text-brand-600" }, { text: "business workflows.", className: "block accent-serif font-normal tracking-normal" }]}
+              parts={[{ text: "Industry-specific", className: "block" }, { text: "Salesforce solutions,", className: "block text-brand-600" }, { text: "engineered to scale.", className: "block accent-serif font-normal tracking-normal" }]}
             />
           </h1>
           <div className="mt-6 flex max-w-2xl flex-col items-start gap-5 md:mt-8 md:gap-7">

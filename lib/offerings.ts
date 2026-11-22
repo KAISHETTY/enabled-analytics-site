@@ -222,7 +222,7 @@ export const industriesLanding = {
 
 export const homeCopy = {
   label: "Salesforce Summit Partner | Engineering-led transformation",
-  heading: "Engineering-led solutions for critical business workflows.",
+  heading: "Industry-specific Salesforce solutions, engineered to scale.",
   lead: "Enabled Analytics helps commercial and public sector organizations modernize, integrate, and operate essential business processes. We combine specialist engineering, industry experience, reusable accelerators, and applied AI, where it creates value, to deliver solutions built for long-term success.",
   differentiators: [
     { title: "Specialist engineering", text: "Architecture, Salesforce, data, integration, and quality engineering expertise brought together around the problem.", icon: "cpu" },
