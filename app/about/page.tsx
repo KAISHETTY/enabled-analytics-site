@@ -158,7 +158,7 @@ export default function AboutPage() {
       </div>
 
       <Section>
-        <SectionHeading index="06" eyebrow="Life at EA" title="Inside Enabled Analytics" lead="One team across the USA and India, working, learning and celebrating together." />
+        <SectionHeading index="06" eyebrow="Life at Enabled Analytics" title="Inside Enabled Analytics" lead="One team across the USA and India, working, learning and celebrating together." />
         <RevealGroup className="grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-5 lg:auto-rows-[260px] lg:grid-cols-4">
           {LIFE.map((p) => (
             <RevealItem key={p.src} className={`group/photo relative overflow-hidden rounded-2xl shadow-soft ring-1 ring-line ${p.span}`}>

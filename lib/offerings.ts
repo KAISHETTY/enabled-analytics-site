@@ -105,7 +105,7 @@ export const offerings: Offering[] = [
     title: "Forward-Deployed Engineering",
     icon: "users",
     image: "/images/photos/staff-augmentation.webp",
-    summary: "Bring experienced engineers close to evolving business problems, backed by EA’s wider specialist teams.",
+    summary: "Bring experienced engineers close to evolving business problems, backed by Enabled Analytics’ wider specialist teams.",
     overviewText: "Put experienced engineers alongside customer teams to understand complex problems, validate options and own solutions through production.",
     metaDescription: "Forward-Deployed Engineering from Enabled Analytics: experienced engineers embedded with your teams, backed by specialists in Salesforce, data, integration and AI.",
     heroTitle: "Engineering close to the problem.",
@@ -192,7 +192,7 @@ export const howWeDeliver = {
   principles: [
     { title: "Start with the workflow", text: "Define outcomes and understand user needs.", icon: "route" },
     { title: "Bring the right specialists", text: "Assemble connected architecture and engineering disciplines.", icon: "users" },
-    { title: "Reuse responsibly", text: "Apply proven assets while protecting customer and EA IP.", icon: "recycle" },
+    { title: "Reuse responsibly", text: "Apply proven assets while protecting customer and Enabled Analytics IP.", icon: "recycle" },
     { title: "Keep people accountable", text: "Use AI with customer approval and human review.", icon: "handshake" },
     { title: "Engineer for operations", text: "Include quality, security, adoption and maintainability from the start.", icon: "shieldcheck" },
   ] as Card[],

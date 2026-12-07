@@ -2,7 +2,7 @@
   "_source": "All copy extracted from https://www.enabledanalytics.com/ on 2026-10-27. Obvious typos fixed (see NOTES.md). Do not add facts that are not on the original site. Updated 2026-10-28 from the client: Salesforce Summit Partner, 500+ certifications, Lisa Malmanger and Kim Escobar were added, then removed from the leadership page per client feedback (2026-11-02). LinkedIn URLs supplied 2026-11-02.",
   "company": {
     "name": "Enabled Analytics",
-    "shortName": "EA",
+    "shortName": "Enabled Analytics",
     "url": "https://www.enabledanalytics.com",
     "tagline": "Industry-specific Salesforce solutions, engineered to scale",
     "description": "Enabled Analytics is a hub of talented Salesforce experts dedicated to empowering your business. We deliver exceptional Salesforce Cloud services to help you achieve your goals.",
@@ -206,7 +206,7 @@
       "title": "Thinking about Salesforce? Think Enabled Analytics.",
       "body": [
         "With a mission of helping businesses thrive by harnessing the power of Salesforce, and a vision of delivering world-class services and implementations, Enabled Analytics was formed.",
-        "Our methodologies allow EA clients to achieve faster time to value and increased ROI from their Salesforce investments, helping businesses succeed in a highly competitive space.",
+        "Our methodologies allow Enabled Analytics clients to achieve faster time to value and increased ROI from their Salesforce investments, helping businesses succeed in a highly competitive space.",
         "Enabled Analytics is a hub of talented Salesforce experts dedicated to empowering your business. Our team consists of carefully selected professionals who undergo rigorous screening processes. We deliver exceptional Salesforce Cloud services to help you achieve your goals."
       ],
       "image": "/images/about/about-1.jpg"
@@ -864,7 +864,7 @@
       "title": "Marketing Cloud",
       "icon": "megaphone",
       "tagline": "Create personalized customer journeys & get a unified customer view. Engage your customers 10X better & maximize your Marketing ROI with Enabled Analytics.",
-      "summary": "Work with EA to unite your marketing strategy with sales and services.",
+      "summary": "Work with Enabled Analytics to unite your marketing strategy with sales and services.",
       "image": "/images/services/marketing-cloud.jpg",
       "stats": [
         {
@@ -1002,7 +1002,7 @@
         }
       ],
       "benefits": {
-        "title": "Additional Benefits of working with EA on your Account Engagement Implementation",
+        "title": "Additional Benefits of working with Enabled Analytics on your Account Engagement Implementation",
         "items": [
           {
             "title": "Build Memorable Experiences",
@@ -1029,7 +1029,7 @@
       "title": "Experience Cloud",
       "icon": "sparkles",
       "tagline": "Elevate customer experiences with beautifully crafted digital interactions by leveraging our Experience Cloud implementation. Our decades of expertise enables you to achieve your goals while amplifying success.",
-      "summary": "EA ensures that the collaboration tools connect customers, partners, and employees directly.",
+      "summary": "Enabled Analytics ensures that the collaboration tools connect customers, partners, and employees directly.",
       "image": "/images/services/experience-cloud.jpg",
       "stats": [
         {
@@ -1262,7 +1262,7 @@
           },
           {
             "title": "Improve First-Time Fix Rates",
-            "text": "Send the technician with the right skills, tools and parts the first time. EA will help you tweak your settings to ensure optimal first-time resolution reducing costs and improving customer satisfaction"
+            "text": "Send the technician with the right skills, tools and parts the first time. Enabled Analytics will help you tweak your settings to ensure optimal first-time resolution reducing costs and improving customer satisfaction"
           },
           {
             "title": "Empower your Mobile Workers",
@@ -1669,7 +1669,7 @@
       },
       {
         "name": "Forward-Deployed Engineering",
-        "description": "Experienced engineers embedded with your teams, backed by EA specialists.",
+        "description": "Experienced engineers embedded with your teams, backed by Enabled Analytics specialists.",
         "features": [
           "Curated talent with years of expertise",
           "Access to CoE teams and best practices",

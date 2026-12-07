@@ -11,6 +11,7 @@ export function buildSearchIndex(): SearchEntry[] {
     { title: "Home", href: "/", group: "Pages", text: "Industry-specific Salesforce solutions, engineered to scale" },
     { title: "About Us", href: "/about", group: "Pages", text: "Mission, culture, Four E’s of Excellence" },
     { title: "Leadership", href: "/team", group: "Pages", text: "Co-Founders and Executive Team" },
+    { title: "Partners", href: "/partners", group: "Pages", text: "Salesforce and Carahsoft" },
     { title: "Services", href: "/services", group: "Pages", text: "Implementation & Transformation, Managed Support & Optimization, Forward-Deployed Engineering, Agentforce & Applied AI, How We Deliver" },
     ...offerings.map((o) => ({ title: o.title, href: o.href, group: "Services", text: `${o.summary} ${o.overviewBody}` })),
     { title: howWeDeliver.title, href: howWeDeliver.href, group: "Services", text: `${howWeDeliver.heroLead} ${howWeDeliver.overviewBody}` },

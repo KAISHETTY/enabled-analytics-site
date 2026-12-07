@@ -230,7 +230,7 @@ export const thinkubator = {
   steps: [
     { title: "Think big", text: "Define the vision, mission, roadmap and business case. Understand the systems of engagement and data sources, and build a use-case roadmap from the value proposition." },
     { title: "MVP (start small)", text: "Prioritize which business lines to start with and finalize the first use cases." },
-    { title: "Design for industrialization", text: "Adopt EA’s industrialized data models, data ingestion framework, data catalogue, business glossary and rules, data quality and profiling, and reference and master data management." },
+    { title: "Design for industrialization", text: "Adopt Enabled Analytics’ industrialized data models, data ingestion framework, data catalogue, business glossary and rules, data quality and profiling, and reference and master data management." },
     { title: "Run and monitor", text: "Define the operating model to sustain and enhance, with value measurement and adoption strategies." },
     { title: "Scale", text: "Execute the roadmap to roll out use cases across the enterprise and stand up a Data 360 Center of Excellence." },
   ],
@@ -277,7 +277,7 @@ export const accelerators: Accelerator[] = [
     title: "Industrialized Data 360 Framework",
     kind: "Data & AI accelerator",
     icon: "layers",
-    text: "EA’s industrialized data models, ingestion framework, catalogue, business glossary and data-quality rules to jump-start Data 360 and AI.",
+    text: "Enabled Analytics’ industrialized data models, ingestion framework, catalogue, business glossary and data-quality rules to jump-start Data 360 and AI.",
     points: ["Data ingestion framework", "Data catalogue and business glossary", "Reference & master data management"],
   },
   {

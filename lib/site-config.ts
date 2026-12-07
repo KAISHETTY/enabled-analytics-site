@@ -50,6 +50,7 @@ export const mainNav: NavItem[] = [
     children: [
       { label: "Company", href: "/about", description: "Our story, history and locations." },
       { label: "Leadership", href: "/team", description: "Co-Founders and Executive Team." },
+      { label: "Partners", href: "/partners", description: "Salesforce and Carahsoft." },
       { label: "Careers", href: "/careers", description: "No open roles at the moment." },
     ],
     feature: { kicker: "Leadership", title: "Meet the team behind Enabled Analytics", cta: "Meet our leadership", href: "/team" },

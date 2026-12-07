@@ -135,7 +135,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
             )}
             {c.services && (
               <div className="rounded-[1.5rem] bg-surface p-6">
-                <p className="font-mono text-xs tracking-[0.14em] text-brand-600 uppercase">EA delivery services</p>
+                <p className="font-mono text-xs tracking-[0.14em] text-brand-600 uppercase">Enabled Analytics delivery services</p>
                 <ul className="mt-4 space-y-2">
                   {c.services.map((d) => (
                     <li key={d} className="flex gap-2.5">

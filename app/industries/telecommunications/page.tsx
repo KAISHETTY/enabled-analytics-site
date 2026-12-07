@@ -1,11 +1,9 @@
 import type { Metadata } from "next"
-import { clients } from "@/lib/content"
 import { caseStudies } from "@/lib/case-studies"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
 import { SectionHeading } from "@/components/ea/section-heading"
 import { FeatureGrid } from "@/components/ea/feature-grid"
-import { LogoGrid } from "@/components/ea/logo-marquee"
 import { CTABanner } from "@/components/ea/cta-banner"
 import { Reveal, RevealGroup, RevealItem } from "@/components/ea/reveal"
 import { ArrowIcon, Button } from "@/components/ea/button"
@@ -34,7 +32,6 @@ const WHY = [
 ]
 
 const STUDIES = caseStudies.filter((c) => c.industry === "Communications")
-const LOGOS = clients.filter((c) => c.sector === "Telecom")
 
 export default function TelecommunicationsPage() {
   return (
@@ -75,16 +72,10 @@ export default function TelecommunicationsPage() {
             </RevealItem>
           ))}
         </RevealGroup>
-        {LOGOS.length > 0 && (
-          <div className="mt-14">
-            <p className="eyebrow mb-6 text-center">Telecommunications clients</p>
-            <LogoGrid logos={LOGOS} />
-          </div>
-        )}
       </Section>
 
       <Section tone="tint">
-        <SectionHeading index="04" eyebrow="Why EA for telecom" title="Why telecom teams work with us" />
+        <SectionHeading index="04" eyebrow="Why Enabled Analytics for telecom" title="Why telecom teams work with us" />
         <FeatureGrid items={WHY} columns={4} />
       </Section>
 

@@ -47,7 +47,7 @@ export const caseStudies: CaseStudy[] = [
     clouds: ["Sales Cloud", "Data Analytics"],
     challenge: "The sales team found it hard to track and act on leading and lagging indicators, revenue projection and pipeline conversion in Salesforce.",
     solution: ["Reviewed the sales ecosystem and recommended improvements", "Shaped tracking for Leads & Lags, Revenue Projection and Pipeline Conversion"],
-    outcomes: ["The team is now comfortable tracking and taking action on Leads & Lags, Revenue Projection and Pipeline Conversion", "The client plans to engage EA for future expansions and enhancements"],
+    outcomes: ["The team is now comfortable tracking and taking action on Leads & Lags, Revenue Projection and Pipeline Conversion", "The client plans to engage Enabled Analytics for future expansions and enhancements"],
     metrics: [],
     testimonialId: "communications-it-director",
   },

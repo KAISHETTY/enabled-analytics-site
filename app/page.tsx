@@ -1,9 +1,7 @@
-import { clients, home } from "@/lib/content"
 import { homeCopy, industryLinks, offerings } from "@/lib/offerings"
 import { getCaseStudy } from "@/lib/case-studies"
 import { ArrowIcon, Button } from "@/components/ea/button"
 import { SectionHeading } from "@/components/ea/section-heading"
-import { LogoMarquee } from "@/components/ea/logo-marquee"
 import { Reveal, SwingIn } from "@/components/ea/reveal"
 import { SkyScene, CloudMark, Cloud } from "@/components/motion/sky-scene"
 import { SplitReveal } from "@/components/motion/split-reveal"
@@ -159,12 +157,6 @@ export default function HomePage() {
               </Button>
             }
           />
-        </div>
-        <div className="mb-12">
-          <p className="eyebrow mb-6 flex items-center justify-center gap-3">
-            <CloudMark /> {home.clientsTitle}
-          </p>
-          <LogoMarquee logos={clients} duration={70} />
         </div>
         <div className="container-page">
           <div className="grid gap-6 md:grid-cols-2">

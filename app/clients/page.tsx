@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { clients } from "@/lib/content"
 import { overview } from "@/lib/overview"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
@@ -9,7 +8,6 @@ import { CTABanner } from "@/components/ea/cta-banner"
 import { Reveal, SwingIn } from "@/components/ea/reveal"
 import { ArrowIcon, Button } from "@/components/ea/button"
 import { TrustStrip } from "@/components/story/trust-strip"
-import { LogoWall } from "@/components/story/logo-wall"
 
 export const metadata: Metadata = {
   title: "Clients: Public Sector, Telecom & Commercial",
@@ -36,18 +34,16 @@ export default function ClientsPage() {
       </PageHero>
 
       <Section className="pt-6 md:pt-10">
+        <Reveal className="mx-auto mb-10 max-w-4xl text-center text-lg leading-relaxed md:text-xl">
+          <p>We partner with Public Sector, Telecommunications and Commercial clients, from state agencies and school districts to communications providers, manufacturers and financial firms.</p>
+        </Reveal>
         <Reveal>
           <TrustStrip credibility />
         </Reveal>
       </Section>
 
       <Section tone="tint">
-        <SectionHeading index="01" eyebrow="Our clients" title="Public Sector, Telecommunications and Commercial clients" lead="From state agencies and school districts to communications providers, manufacturers and financial firms." align="center" />
-        <LogoWall logos={clients} sectors={["Public Sector", "Telecom", "Commercial"]} />
-      </Section>
-
-      <Section>
-        <SectionHeading index="02" eyebrow="Client Success" title="Explore our client success" align="center" />
+        <SectionHeading index="01" eyebrow="Client Success" title="Explore our client success" align="center" />
         <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           {PAGES.map((p, i) => (
             <SwingIn key={p.href} from={i === 0 ? "left" : "right"} className="h-full">

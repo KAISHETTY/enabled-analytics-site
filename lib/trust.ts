@@ -66,7 +66,7 @@ export const journey: Milestone[] = [
   {
     when: "April 2025",
     tag: "Growth",
-    title: "Ventas Consulting joins EA",
+    title: "Ventas Consulting joins Enabled Analytics",
     text: "A strategic merger expands our global reach. Ventas founder Richard Gonzales joins as Chief Revenue Officer.",
   },
   {

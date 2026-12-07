@@ -168,7 +168,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       </D.Trigger>
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-50 bg-ink/20 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:fade-in lg:hidden" />
-        <D.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-white shadow-lift data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden">
+        <D.Content data-lenis-prevent className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-white shadow-lift data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden">
           <div className="flex h-18 items-center justify-between border-b border-line px-5">
             <D.Title className="sr-only">Main menu</D.Title>
             <D.Description className="sr-only">Site navigation</D.Description>
@@ -179,7 +179,7 @@ function MobileNav({ pathname }: { pathname: string }) {
           </div>
           <nav
             aria-label="Mobile"
-            className="flex-1 overflow-y-auto px-3 py-4"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4"
             onClick={(e) => {
               if ((e.target as HTMLElement).closest("a")) setOpen(false)
             }}

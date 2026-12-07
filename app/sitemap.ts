@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/products", 0.8, "monthly"],
     ["/about", 0.7, "monthly"],
     ["/team", 0.6, "monthly"],
+    ["/partners", 0.6, "monthly"],
     ["/agentforce", 0.95, "monthly"],
     ["/case-studies", 0.8, "monthly"],
     ["/blog", 0.7, "weekly"],
