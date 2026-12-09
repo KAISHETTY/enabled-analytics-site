@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og"
 import { join } from "node:path"
 import { readFile } from "node:fs/promises"
 
-export const alt = "Enabled Analytics — Industry-specific Salesforce solutions, engineered to scale"
+export const alt = "Enabled Analytics: Industry-specific Salesforce solutions, engineered to scale"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { MapPin, Phone } from "lucide-react"
-import { overview } from "@/lib/overview"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
 import { SectionHeading } from "@/components/ea/section-heading"
@@ -17,14 +16,14 @@ export const metadata: Metadata = {
 
 type Partner = { name: string; logo: { src: string; width: number; height: number }; kicker: string; text: string; link: { label: string; href: string }; address?: string; phone?: string }
 
-/** Partner page under About (Jira EW-5). Carahsoft's listing uses the copy, link and contact details Carahsoft supplied. */
+/** Partner page under About (Jira EW-5). Each card describes the partner in its own words (Salesforce: its press-release boilerplate and salesforce.com/company/about-us; Carahsoft: the copy it supplied) and links to our listing on that partner's site. */
 const PARTNERS: Partner[] = [
   {
     name: "Salesforce",
     logo: { src: "/images/partners/salesforce.svg", width: 273, height: 191 },
     kicker: "Summit Consulting Partner · ISV Partner",
-    text: overview.positioning,
-    link: { label: "Visit Salesforce", href: "https://www.salesforce.com/" },
+    text: "Salesforce is the world’s #1 AI CRM. Salesforce helps organizations of any size become Agentic Enterprises, integrating humans, agents, apps, and data on a trusted, unified platform to unlock unprecedented growth and innovation. Salesforce opened its doors in 1999, pioneering Software as a Service (SaaS), and today brings together Agentforce, Customer 360, Data 360 and Slack, the shared workspace where humans and agents coordinate work. Its core values of Trust, Customer Success, Innovation, Equality and Sustainability guide everything it does, and through its 1-1-1 model Salesforce commits 1% of its equity, its technology and its people’s time to improving education, equality and the environment.",
+    link: { label: "Visit our Salesforce AppExchange listing", href: "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000IrGSWUA3" },
   },
   {
     name: "Carahsoft",

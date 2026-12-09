@@ -213,7 +213,7 @@ export function QuoteWizard({ preselect }: { preselect?: string }) {
                 <ChoiceGroup legend="Your Salesforce org" name="orgStatus" options={ORG_OPTIONS} value={values.orgStatus} onChange={(v) => setValue("orgStatus", v, { shouldValidate: true })} error={errors.orgStatus?.message} />
                 <ChoiceGroup legend="Preferred engagement model" name="engagement" options={ENGAGEMENT_OPTIONS} value={values.engagement} onChange={(v) => setValue("engagement", v, { shouldValidate: true })} error={errors.engagement?.message} />
                 <ChoiceGroup legend="Timeline" name="timeline" options={TIMELINE_OPTIONS} value={values.timeline} onChange={(v) => setValue("timeline", v, { shouldValidate: true })} error={errors.timeline?.message} />
-                <Field id="quote-details" label="Project details" hint="Pain points, goals, systems involved — anything that helps." error={errors.details?.message}>
+                <Field id="quote-details" label="Project details" hint="Pain points, goals, systems involved, anything that helps." error={errors.details?.message}>
                   {(a) => <textarea {...a} rows={4} className={inputClass} {...register("details")} />}
                 </Field>
               </>

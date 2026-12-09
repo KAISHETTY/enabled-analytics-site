@@ -89,7 +89,7 @@ export const dreamforce = {
   title: "Deploy Military Planning Tactics for Salesforce Success",
   speaker: "Lisa Malmanger",
   description:
-    "Bad requirements. Stalled decisions. Implementations that fall apart. Military frameworks solve these problems — no uniform needed. Get tools for mission-level clarity in your Salesforce projects.",
+    "Bad requirements. Stalled decisions. Implementations that fall apart. Military frameworks solve these problems, no uniform needed. Get tools for mission-level clarity in your Salesforce projects.",
   duration: "17:15",
   url: "https://www.salesforce.com/plus/experience/dreamforce_2026/series/trailblazer_community_at_dreamforce_2026/episode/episode-s1e34",
   image: "https://wp.sfdcdigital.com/bxp/wp-content/uploads/sites/6/2026/09/df26-1953-Deploy-Military-Planning-Tactics-for-Salesforce-Success.png",

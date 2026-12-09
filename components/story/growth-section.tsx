@@ -19,11 +19,11 @@ export function GrowthSection() {
           </p>
           <h2 id="growth-title" className="mt-5 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] font-extrabold tracking-[-0.03em]">
             <PlayOnView>
-              <SplitReveal by="word" parts={[{ text: "Five countries." }, { text: "One Salesforce team.", className: "block accent-serif font-normal tracking-normal text-brand-600" }]} />
+              <SplitReveal by="word" parts={[{ text: "Four countries." }, { text: "One Salesforce team.", className: "block accent-serif font-normal tracking-normal text-brand-600" }]} />
             </PlayOnView>
           </h2>
           <Reveal>
-            <p className="mt-6 text-lg">From our Lewisville, Texas headquarters we deliver Salesforce solutions across the USA, India, the UAE, Singapore and Australia. Hover or tap a pin to explore.</p>
+            <p className="mt-6 text-lg">From our Lewisville, Texas headquarters we deliver Salesforce solutions across the USA, India, Singapore and Australia. Hover or tap a pin to explore.</p>
           </Reveal>
         </div>
 
@@ -51,7 +51,7 @@ export function GrowthSection() {
           <StatsCounter
             variant="inline"
             stats={[
-              { value: 5, label: "Countries we operate in" },
+              { value: 4, label: "Countries we operate in" },
               { value: 500, suffix: "+", label: "Salesforce Certifications" },
               { value: 4.9, decimals: 1, label: "CSAT Score" },
             ]}

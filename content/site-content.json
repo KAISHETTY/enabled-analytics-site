@@ -27,7 +27,7 @@
       }
     ],
     "contactPageAddress": "9th floor, Dallas Centre, Raidurg Village, Serilingampalle (M), Hyderabad, Telangana 500032",
-    "globalPresence": "We are spread across three continents with offices in Dallas, USA, Dubai, UAE & Hyderabad, India.",
+    "globalPresence": "We are spread across three continents with offices in Dallas, USA, Singapore & Hyderabad, India.",
     "socials": [
       {
         "platform": "LinkedIn",
@@ -125,7 +125,7 @@
         {
           "icon": "globe",
           "title": "Global Presence",
-          "text": "We are spread across three continents with offices in Dallas, USA, Dubai, UAE & Hyderabad, India."
+          "text": "We are spread across three continents with offices in Dallas, USA, Singapore & Hyderabad, India."
         }
       ]
     },
@@ -234,7 +234,7 @@
     },
     "fourEs": {
       "title": "The Four E’s of Excellence",
-      "lead": "Experience, Expertise, Empowerment, and Excellence—our unique approach encompasses all four, enabling us to deliver exceptional solutions and outstanding services",
+      "lead": "Experience, Expertise, Empowerment, and Excellence: our unique approach encompasses all four, enabling us to deliver exceptional solutions and outstanding services",
       "items": [
         {
           "index": "E1",
@@ -327,7 +327,7 @@
     "name": "Discover Cloud",
     "hero": {
       "title": "Discover Cloud",
-      "lead": "Enabled Analytics launches a Discover Cloud Product — with our prebuilt data analytics scorecards."
+      "lead": "Enabled Analytics launches a Discover Cloud Product with our prebuilt data analytics scorecards."
     },
     "why": {
       "title": "Why Choose Discover Cloud?",
@@ -560,7 +560,7 @@
       },
       "closing": {
         "title": "Achieve Accelerated Success with Enabled Analytics CoE Teams",
-        "body": "Partnering with Enabled Analytics accelerates your projects, helps you to meet goals ahead of schedule, and increases ROI from your Salesforce Investment—all while avoiding common pitfalls. Let our think tanks drive your success with their unparalleled expertise and innovative solutions. Contact us today to learn more."
+        "body": "Partnering with Enabled Analytics accelerates your projects, helps you to meet goals ahead of schedule, and increases ROI from your Salesforce Investment, all while avoiding common pitfalls. Let our think tanks drive your success with their unparalleled expertise and innovative solutions. Contact us today to learn more."
       }
     },
     {
@@ -639,7 +639,7 @@
       "summary": "Salesforce Data 360 provides real-time data analytics, harmonizing data from across all enterprise systems.",
       "image": "/images/services/data-analytics.jpg",
       "intro": [
-        "Many businesses seeking real-time intelligence are facing a harsh reality – Their analytic tools simply aren’t keeping pace. Critical reports being requested by Executives require time-consuming spreadsheet exercises that take days or even weeks to complete.",
+        "Many businesses seeking real-time intelligence are facing a harsh reality: their analytic tools simply aren’t keeping pace. Critical reports being requested by Executives require time-consuming spreadsheet exercises that take days or even weeks to complete.",
         "As a result, crucial financial and operations decisions are being based on outdated data and key stakeholders remain unaware of problems until days or weeks after they occur, impacting revenue, customer satisfaction, and causing avoidable operational issues."
       ],
       "benefits": {
@@ -1198,7 +1198,7 @@
       "title": "Salesforce Field Service",
       "icon": "truck",
       "tagline": "Gain total visibility of your Field Mobile Workers and empower your Dispatchers while elevating customer Satisfaction targets effortlessly.",
-      "summary": "A comprehensive view of workforce management — streamlining scheduling, dispatching, and tracking of field operations.",
+      "summary": "A comprehensive view of workforce management, streamlining scheduling, dispatching, and tracking of field operations.",
       "image": "/images/services/field-service.jpg",
       "stats": [
         {
@@ -1650,7 +1650,7 @@
     "items": [
       {
         "name": "Fixed Price",
-        "description": "A defined scope delivered by our team — one of the engagement models we offer.",
+        "description": "A defined scope delivered by our team, one of the engagement models we offer.",
         "features": [
           "Clear deliverables and a focused action plan",
           "Proven implementation methodology",
@@ -1683,7 +1683,7 @@
     "items": [
       {
         "q": "What does Enabled Analytics do?",
-        "a": "Enabled Analytics is a hub of talented Salesforce experts dedicated to empowering your business. We provide service offerings and solutions for various Salesforce Clouds — consulting, implementation, and operational support & maintenance — and you can measure the results with our pre-built scorecards.",
+        "a": "Enabled Analytics is a hub of talented Salesforce experts dedicated to empowering your business. We provide service offerings and solutions for various Salesforce Clouds, consulting, implementation, and operational support & maintenance, and you can measure the results with our pre-built scorecards.",
         "category": "Company"
       },
       {
