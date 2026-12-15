@@ -63,17 +63,12 @@ export function SummitScene({ className, id = "summit" }: { className?: string; 
         mask={`url(#${g("trail")})`}
       />
 
-      {/* Summit flag with the cloud mark */}
-      <line x1="268" y1="72" x2="268" y2="14" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="268" cy="13" r="3.5" fill="var(--color-brand-400)" />
+      {/* Summit flag carrying the Enabled Analytics logo mark (public/images/brand/ea-mark.png, cropped from app/icon.png) */}
+      <line x1="268" y1="72" x2="268" y2="6" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="268" cy="5" r="3.5" fill="var(--color-brand-400)" />
       <g className="animate-flag motion-reduce:animate-none" style={{ transformBox: "fill-box", transformOrigin: "left center" }}>
-        <path d="M269 16 C 290 12, 304 22, 326 18 L326 54 C 304 58, 290 48, 269 52 Z" fill="white" stroke="var(--color-brand-200)" strokeWidth="1.5" />
-        <path
-          d="M285 44c-3.4 0-5.6-2.3-5.6-5.1 0-2.6 2.1-4.6 4.8-4.8.5-3.1 3.3-5.2 6.6-5.2 2.9 0 5.4 1.7 6.4 4.2 3.5.1 6.4 2.6 6.4 5.6 0 2.9-2.6 5.3-5.8 5.3H285z"
-          fill="var(--color-brand-500)"
-        />
-        <circle cx="288.5" cy="39" r="1.3" fill="white" />
-        <circle cx="296" cy="39" r="1.3" fill="white" />
+        <path d="M269 8 C 296 3, 316 15, 346 9 L346 59 C 316 65, 296 53, 269 58 Z" fill="white" stroke="var(--color-brand-200)" strokeWidth="1.5" />
+        <image href="/images/brand/ea-mark.png" x="277" y="15" width="62" height="34.4" preserveAspectRatio="xMidYMid meet" />
       </g>
 
       {/* Foreground clouds */}
