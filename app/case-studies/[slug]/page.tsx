@@ -12,8 +12,9 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ea/reveal"
 import { CaseStudyCard } from "@/components/story/case-study-card"
 import { JsonLd } from "@/components/seo/json-ld"
 
-/** Hero photo by story type: grants programs, the JTC agency story, or commercial teams. */
-function heroPhoto(c: { slug: string; sector: string }) {
+/** Hero photo by story type: grants programs, the JTC agency story, or commercial teams. Legislative Tracking has no matching photo yet, so its hero runs without one. */
+function heroPhoto(c: { slug: string; sector: string; solutionArea?: string }) {
+  if (c.solutionArea === "Legislative Tracking") return undefined
   if (c.slug.startsWith("jtc-")) return { src: "/images/photos/public-sector-service-center.webp", alt: "A modern government service center with self-service kiosks" }
   if (c.sector === "Public Sector") return { src: "/images/photos/grants-admin.webp", alt: "A grants administrator working through applications beside shelves of grant records" }
   return { src: "/images/photos/commercial-office.webp", alt: "Teams collaborating around analytics dashboards in a modern office" }

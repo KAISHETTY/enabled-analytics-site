@@ -1,8 +1,10 @@
 import { howWeDeliver, industryLinks, offerings } from "@/lib/offerings"
+import { publicSectorSolutions } from "@/lib/public-sector-solutions"
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.enabledanalytics.com").replace(/\/$/, "")
 
-export type NavLink = { label: string; href: string; description?: string }
+/** `children` are sub-pages shown indented under their parent (e.g. Public Sector › Grants Management, Jira EW-8). */
+export type NavLink = { label: string; href: string; description?: string; children?: NavLink[] }
 /** The waving-longhorn card beside each menu's links. */
 export type NavFeature = { kicker: string; title: string; cta?: string; href?: string }
 export type NavItem = { label: string; href?: string; children?: NavLink[]; feature?: NavFeature }
@@ -22,7 +24,12 @@ export const mainNav: NavItem[] = [
     label: "Industries",
     href: "/industries",
     children: [
-      ...industryLinks.map((l) => ({ label: l.title, href: l.href, description: l.text })),
+      ...industryLinks.map((l) => ({
+        label: l.title,
+        href: l.href,
+        description: l.text,
+        children: l.slug === "public-sector" ? publicSectorSolutions.map((p) => ({ label: p.label, href: p.href, description: p.navText })) : undefined,
+      })),
     ],
     feature: { kicker: "Industries", title: "Industry expertise that strengthens delivery", cta: "Explore Our Industries", href: "/industries" },
   },

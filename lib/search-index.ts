@@ -2,6 +2,7 @@ import { allTeamMembers, faqs, product, services } from "@/lib/content"
 import { caseStudies } from "@/lib/case-studies"
 import { howWeDeliver, offerings } from "@/lib/offerings"
 import { postSummaries } from "@/lib/blog"
+import { publicSectorSolutions } from "@/lib/public-sector-solutions"
 
 export type SearchEntry = { title: string; href: string; group: string; text: string }
 
@@ -16,7 +17,8 @@ export function buildSearchIndex(): SearchEntry[] {
     ...offerings.map((o) => ({ title: o.title, href: o.href, group: "Services", text: `${o.summary} ${o.overviewBody}` })),
     { title: howWeDeliver.title, href: howWeDeliver.href, group: "Services", text: `${howWeDeliver.heroLead} ${howWeDeliver.overviewBody}` },
     { title: "Industries", href: "/industries", group: "Pages", text: "Public Sector, Telecommunications and Commercial" },
-    { title: "Public Sector", href: "/industries/public-sector", group: "Pages", text: "Grants management, real estate services, digital front door, contract management, regulatory compliance and inspections for state and local government" },
+    { title: "Public Sector", href: "/industries/public-sector", group: "Pages", text: "Grants management, legislative tracking, real estate services, digital front door, contract management, regulatory compliance and inspections for state and local government" },
+    ...publicSectorSolutions.map((p) => ({ title: p.label, href: p.href, group: "Pages", text: `${p.hero.eyebrow}. ${p.hero.title} ${p.hero.lead}` })),
     { title: "Telecommunications", href: "/industries/telecommunications", group: "Pages", text: "Communications Cloud, Industry CPQ and EPC, order management, OmniStudio and AI" },
     { title: "Commercial", href: "/industries/commercial", group: "Pages", text: "Manufacturing, retail, services, financial and insurance services" },
     { title: "Clients", href: "/clients", group: "Pages", text: "Public Sector, Telecom and Commercial clients" },

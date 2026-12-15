@@ -10,12 +10,8 @@ import { TrustStrip } from "@/components/story/trust-strip"
 import { SectorCards, type Sector } from "@/components/story/sector-cards"
 import { ServiceCards } from "@/components/story/service-cards"
 import { CaseStudyCard } from "@/components/story/case-study-card"
-import { HeroMascot } from "@/components/story/hero-mascot"
 import { FeatureGrid } from "@/components/ea/feature-grid"
 import { ContactForm } from "@/components/forms/contact-form"
-
-/** Stacked-alpha hero clip: colour on top, matte below (see components/story/hero-mascot.tsx). */
-const HERO_MASCOT = { src: "/videos/longhorn-hero.mp4", srcSmall: "/videos/longhorn-hero-sm.mp4", poster: "/images/mascot/longhorn-hero-poster.webp", width: 734, height: 600, loopStart: 14.708 }
 
 /** Proof of experience: one Commercial and one Public Sector study (approved case studies). */
 const FEATURED = ["manufacturing-implementation-risk", "state-developmental-disabilities-council-grants"].map((s) => getCaseStudy(s)!)
@@ -42,28 +38,10 @@ export default function HomePage() {
             <p className="max-w-2xl animate-in text-base leading-relaxed duration-700 fill-mode-both fade-in slide-in-from-bottom-3 sm:text-lg" style={{ animationDelay: "1300ms" }}>
               {homeCopy.lead}
             </p>
-            {/* Phones: the longhorn stands beside the button so he is on the first screen. Desktop: he stands to the right of the headline. */}
-            <div className="flex w-full items-end justify-between gap-2 lg:block">
-              <div className="mb-4 shrink-0 animate-in duration-700 fill-mode-both fade-in lg:mb-0" style={{ animationDelay: "1450ms" }}>
-                <Button href="/contact" size="lg">
-                  Contact Us <ArrowIcon />
-                </Button>
-              </div>
-              {/* Longhorn plants the summit flag, then idles proudly. */}
-              <HeroMascot
-                src={HERO_MASCOT.src}
-                srcSmall={HERO_MASCOT.srcSmall}
-                poster={HERO_MASCOT.poster}
-                width={HERO_MASCOT.width}
-                height={HERO_MASCOT.height}
-                loopStart={HERO_MASCOT.loopStart}
-                foreground={
-                  <div aria-hidden="true" className="absolute -bottom-[5%] left-[8%] w-[84%] origin-bottom scale-y-[0.3]">
-                    <Cloud className="w-full drop-shadow-[0_-6px_18px_rgba(1,118,211,0.12)]" />
-                  </div>
-                }
-                className="-mr-3 w-[52%] max-w-[300px] sm:w-[44%] lg:!absolute lg:right-[5%] lg:-bottom-4 lg:mr-0 lg:h-[min(40vh,420px)] lg:w-auto lg:max-w-none"
-              />
+            <div className="animate-in duration-700 fill-mode-both fade-in" style={{ animationDelay: "1450ms" }}>
+              <Button href="/contact" size="lg">
+                Contact Us <ArrowIcon />
+              </Button>
             </div>
           </div>
         </div>

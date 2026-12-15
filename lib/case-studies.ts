@@ -248,6 +248,111 @@ export const caseStudies: CaseStudy[] = [
     services: ["Business process discovery and validation", "Solution architecture and functional design", "Salesforce configuration and implementation", "Workflow automation", "User training and organizational adoption", "Production deployment and knowledge transfer"],
     metrics: [],
   },
+  // Legislative Tracking studies: from the approved case study documents in the Website Redesign Content Hub
+  // (SharePoint › Public Sector Case Studies › Legislative Tracking Solutions, Nov 2026). Clients stay anonymous.
+  {
+    sector: "Public Sector",
+    slug: "state-transportation-legislative-tracking",
+    solutionArea: "Legislative Tracking",
+    title: "Legislative tracking and impact analysis for a large state transportation agency",
+    industry: "Transportation",
+    role: "Large State Transportation Agency",
+    clouds: ["Government Cloud", "Sales Cloud"],
+    summary:
+      "A large state transportation agency’s government affairs team coordinates legislative review across teams responsible for transportation policy, operations, funding, and compliance. Enabled Analytics used its Legislative Tracking Accelerator as a foundation, reducing development time and cost while tailoring the application to the agency’s review and reporting requirements.",
+    glance: [
+      { label: "Industry", value: "Public Sector / Transportation" },
+      { label: "Client type", value: "State Agency" },
+      { label: "Primary use case", value: "Legislative Tracking and Impact Analysis" },
+      { label: "Business outcome", value: "Reduced manual coordination and improved review visibility" },
+    ],
+    challenge:
+      "Teams manually monitored live legislative sessions and reviewed legislative information to identify changes that might affect the agency. After that initial assessment, work moved through spreadsheets, emails, and manual follow-up, making it difficult to maintain clear assignments, see how long reviews had been outstanding, and assemble a reliable picture of progress across teams.",
+    solution: [
+      "Built on the Enabled Analytics Legislative Tracking Accelerator to reduce development time and cost",
+      "Integrated detailed legislative information and legacy bill data with the agency’s review process",
+      "Automated routing and assignments that direct reviews to the appropriate teams",
+      "Defined workflows for each analysis, with aging visibility to identify outstanding work",
+      "Dashboards and reporting on workloads, review status, and bill impacts",
+    ],
+    outcomes: [
+      "A more consistent and efficient process for coordinating legislative analysis",
+      "Reduced manual coordination through automated assignments and workflows",
+      "Shared records that improved continuity and reduced reliance on disconnected tracking tools",
+      "Stronger follow-up and management oversight through visibility into outstanding and aging work",
+      "Consolidated reporting that supports timely, informed responses to legislative developments",
+    ],
+    metrics: [],
+  },
+  {
+    sector: "Public Sector",
+    slug: "state-public-safety-legislative-tracking",
+    solutionArea: "Legislative Tracking",
+    title: "Legislative tracking and fiscal impact analysis for a large state public safety agency",
+    industry: "Public Safety",
+    role: "Large State Public Safety Agency",
+    clouds: ["Government Cloud", "Sales Cloud"],
+    summary:
+      "A large state public safety agency monitors legislation affecting its responsibilities, operations, and funding. Enabled Analytics implemented a Salesforce-based Legislative Tracking Application, built on its Legislative Tracking Accelerator, that connects legislative information with the agency’s internal review process.",
+    glance: [
+      { label: "Industry", value: "Public Sector / Law Enforcement & Public Safety" },
+      { label: "Client type", value: "State Agency" },
+      { label: "Primary use case", value: "Legislative Tracking and Fiscal Impact Analysis" },
+      { label: "Business outcome", value: "Reduced manual effort, clearer accountability, stronger fiscal visibility" },
+    ],
+    challenge:
+      "Teams manually monitored live legislative sessions and translated their findings into work for the appropriate teams. Coordination depended on emails, spreadsheets, and manual follow-up, so assignments, outstanding responses, and aging work were difficult to oversee. Teams also needed to track each bill version separately and assess how proposed legislation would affect funding requirements.",
+    solution: [
+      "Built on the Enabled Analytics Legislative Tracking Accelerator to reduce development time and cost",
+      "Integrated detailed information from a legislative information service with the agency’s internal review process",
+      "Automated routing and assignments, with workflows, aging visibility, and reporting for follow-up and oversight",
+      "Related bill versions grouped together, each version keeping its own review workflow",
+      "A financial impact and budget analysis enhancement that feeds the agency’s funding-request process",
+    ],
+    outcomes: [
+      "More than 700 hours of manual effort saved for one director’s team during a legislative session, before the financial impact enhancement began",
+      "Time redirected to complete another critical project ahead of schedule",
+      "Reduced reliance on spreadsheets, email coordination, and manual status gathering",
+      "Clear assignments, visible aging, and consolidated reporting for easier oversight",
+      "More informed funding requests through integrated financial impact analysis",
+    ],
+    metrics: [{ value: "700+", label: "hours of manual effort saved in one legislative session" }],
+  },
+  {
+    sector: "Public Sector",
+    slug: "state-education-legislative-tracking",
+    solutionArea: "Legislative Tracking",
+    title: "Legislative tracking and fiscal notes for a large state education agency",
+    industry: "Education",
+    role: "Large State Education Agency",
+    clouds: ["Government Cloud", "Sales Cloud", "Glean"],
+    summary:
+      "A large state education agency evaluates proposed legislation affecting education policy, programs, funding, and operations. Enabled Analytics used its Legislative Tracking Accelerator as a foundation, tailoring the application to the agency’s legislative review, fiscal analysis, and reporting requirements.",
+    glance: [
+      { label: "Industry", value: "Public Sector / Education" },
+      { label: "Client type", value: "State Agency" },
+      { label: "Primary use case", value: "Legislative Tracking and Fiscal Impact Analysis" },
+      { label: "Business outcome", value: "Reduced administrative effort, unified fiscal cost modeling, and stronger cross-functional alignment and accountability" },
+    ],
+    challenge:
+      "Monitoring legislation and coordinating responses across government relations, finance, legal, and program teams required significant manual effort. Information spread across tracking tools, emails, and manual follow-up slowed reviews, and finance staff needed to assess costs early enough to inform timely responses.",
+    solution: [
+      "Built on the Enabled Analytics Legislative Tracking Accelerator to reduce development time and cost",
+      "Scheduled integration with a legislative information service brings bill information into a shared workflow",
+      "Rule-based assignments route reviews to government relations, finance, legal, and program teams",
+      "Multi-level approvals, notifications, and shared bill records for bill analyses and fiscal notes",
+      "Position-based cost modeling and consolidated financial review for fiscal notes",
+      "Post-session tracking of schedules, milestones, and reporting, plus AI Agents and Skills to help staff find information",
+    ],
+    outcomes: [
+      "Reduced administrative effort for assignments, status gathering, and manual follow-up",
+      "A shared process for government relations, finance, legal, and program teams",
+      "Consistent fiscal estimates developed earlier through unified position-based cost modeling",
+      "Stronger alignment and clearer ownership of pending work",
+      "More time for other priorities, with AI Agents and Skills helping staff find and use relevant information",
+    ],
+    metrics: [],
+  },
   {
     // From the "Digital Transformation in the Public Sector" success story in the Salesforce Overview v1.0 deck (2026-11-02). JTC is named in that deck.
     sector: "Public Sector",

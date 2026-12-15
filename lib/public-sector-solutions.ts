@@ -1,0 +1,148 @@
+/**
+ * Public Sector specialty landing pages (Jira EW-8, EW-9, EW-10).
+ *
+ * Copy is verbatim from the approved FINAL copy documents in the Website Redesign Content Hub
+ * (SharePoint › Public Sector Specialty Landing Pages): GrantsMgmt_Copy_FINAL.docx (v7, approved 23 Nov 2026)
+ * and LegTracking_Landing Page_Copy_FINAL.docx. Layout follows Mike's mockups in the same folders.
+ */
+export type SolutionCard = { title: string; text: string; icon: string }
+
+export type SpecialtyPage = {
+  slug: string
+  href: string
+  /** Menu label and breadcrumb. */
+  label: string
+  /** One line for the Industries menu and the Public Sector page. */
+  navText: string
+  metaTitle: string
+  metaDescription: string
+  /** Case study focus area in lib/case-studies.ts. */
+  focusArea: string
+  /** Which illustrated product panels to show. */
+  visual: "grants" | "legislative"
+  hero: { eyebrow: string; title: string; lead: string; visual: string }
+  challenge: { title: string; items: { title: string; text: string }[] }
+  solution: { title: string; items: SolutionCard[] }
+  why: { title: string; items: { title: string; text: string }[]; visual: string }
+  caseStudies: { title: string; slugs: { slug: string; label: string }[] }
+  closing: string
+}
+
+export const grantsManagement: SpecialtyPage = {
+  slug: "grants-management",
+  href: "/industries/public-sector/grants-management",
+  label: "Grants Management",
+  navText: "From application to closeout for state and local governments.",
+  metaTitle: "Grants Management Application for State and Local Governments",
+  metaDescription:
+    "A Salesforce application that connects the funding you receive to each grant you award, routing the work to the program staff, reviewers, finance staff, and approvers involved, from application to closeout.",
+  focusArea: "Grants Management",
+  visual: "grants",
+  hero: {
+    eyebrow: "Grants Management Application for State and Local Governments",
+    title: "More time working with your grantees. Less time tracking what's due.",
+    lead: "A Salesforce application that connects the funding you receive to each grant you award, routing the work to the program staff, reviewers, finance staff, and approvers involved, from application to closeout.",
+    visual: "A grant record showing its payment schedule, required reports and funding source balance",
+  },
+  challenge: {
+    title: "Each award brings its own requirements. Tracking them shouldn't depend on spreadsheets.",
+    items: [
+      { title: "Grant details spread across tools", text: "Applications, reviews, awards and reports often sit in separate systems, so the same details get entered more than once." },
+      { title: "Reviews and approvals that are hard to follow", text: "Reviewer assignments, scores and sign-offs often move by email, making it hard to see where each application is waiting." },
+      { title: "Requirements tracked apart from the grant", text: "Reporting deadlines, milestones and amendments sit in separate trackers that depend on manual updates." },
+      { title: "Funding balances that are hard to report", text: "What's been paid, what remains and what's due on each funding source gets pieced together from payments to individual grantees." },
+    ],
+  },
+  solution: {
+    title: "A path for each program. Every requirement tied to its grant.",
+    items: [
+      { icon: "layers", title: "Multi-program management", text: "Each program's funding opportunities, eligibility criteria, forms and required documents, managed side by side without a separate system for each." },
+      { icon: "globe", title: "Applicant and grantee portal", text: "Applicants and grantees submit applications, documents and reports, check status and see outstanding requirements." },
+      { icon: "git", title: "Dynamic, multi-step routing", text: "Conditional, sequential or parallel paths for screening, reviews, scoring and award approvals that follow your lines of authority, with optional notifications at each step." },
+      { icon: "calendar", title: "Payment schedules tied to deliverables", text: "Installment payments tied to each grant's milestones and required reports, with amendments tracked and reminders when items run overdue." },
+      { icon: "database", title: "Funding source tracking", text: "Amounts awarded, paid, remaining and due on each grant, rolled up by program to the funding you received, with two-way financial system integration." },
+      { icon: "chart", title: "Customizable dashboards", text: "Applications in review, upcoming deadlines, overdue reports, spending against program budgets and program results, for each team and for leadership." },
+      { icon: "shieldcheck", title: "Government-grade security", text: "U.S.-based hosting and support, role-based access, encryption at rest and in transit, and FedRAMP-authorized cloud infrastructure." },
+      { icon: "sparkles", title: "AI agents and skills", text: "AI assistance built into the grants workflow, set up for the work your team needs it to do." },
+    ],
+  },
+  why: {
+    title: "Pre-built to start fast. Configured to fit your process.",
+    items: [
+      { title: "No workarounds needed", text: "Off-the-shelf tools often force your process to fit the tool. This application is tailored to your workflows and fully customizable, so teams don't have to change how they work." },
+      { title: "Faster, lower-cost delivery", text: "Implementation starts from a working grants foundation, not a blank application." },
+      { title: "Proven in state and local government", text: "Refined across numerous implementations." },
+    ],
+    visual: "Upcoming deadlines, overdue reports and spending by program",
+  },
+  caseStudies: {
+    title: "Selected work from state and local teams.",
+    slugs: [
+      { slug: "state-developmental-disabilities-council-grants", label: "State-Level Developmental Disabilities Council" },
+      { slug: "state-land-natural-resources-grants", label: "State-Level Land and Natural Resources Agency" },
+      { slug: "state-emergency-communications-modernization", label: "State-Level Emergency Communications Agency" },
+      { slug: "texas-school-district-grants-donations", label: "Top 15 U.S. City School District" },
+    ],
+  },
+  closing: "Be ready when your next funding opportunity opens.",
+}
+
+export const legislativeTracking: SpecialtyPage = {
+  slug: "legislative-tracking",
+  href: "/industries/public-sector/legislative-tracking",
+  label: "Legislative Tracking",
+  navText: "Every bill from first alert to approved response.",
+  metaTitle: "Legislative Tracking Application for Government Agencies",
+  metaDescription:
+    "A Salesforce application that takes each bill from first alert to final response, routing it to the reviewers, fiscal staff, and approvers involved. Delivered faster with our pre-built accelerator.",
+  focusArea: "Legislative Tracking",
+  visual: "legislative",
+  hero: {
+    eyebrow: "Legislative Tracking Application for Government Agencies",
+    title: "More time shaping your agency's response. Less time coordinating it.",
+    lead: "A Salesforce application that takes each bill from first alert to final response, routing it to the reviewers, fiscal staff, and approvers involved. Delivered faster with our pre-built accelerator.",
+    visual: "A bill record showing its versions, routing status and fiscal impact",
+  },
+  challenge: {
+    title: "Session moves fast. Your review process shouldn't run on email.",
+    items: [
+      { title: "Alerts aren't assignments", text: "Your legislative alerts flag the bills that matter, but turning each one into an assigned review still happens by hand." },
+      { title: "Status that's hard to keep current", text: "Your reviews, approvals and deadlines are spread across email and spreadsheets that depend on manual updates." },
+      { title: "Bills that change as they move", text: "Each new version can need its own analysis, connected to the ones before it." },
+      { title: "Fiscal timelines that compress", text: "Your cost estimates normally take several days, but can be needed almost overnight as session advances." },
+    ],
+  },
+  solution: {
+    title: "The right path for every bill, from intake to approved response.",
+    items: [
+      { icon: "database", title: "Legislative data integration", text: "Bills, versions, status and actions from your legislative data provider, by API or file transfer." },
+      { icon: "git", title: "Dynamic, multi-step routing", text: "Conditional, sequential or parallel paths for assignments, reviews, fiscal estimates and response tasks, with optional notifications at each step." },
+      { icon: "layers", title: "Version-aware bill records", text: "Related versions grouped together, each with its own review, analysis and fiscal estimates." },
+      { icon: "history", title: "Bill history across sessions", text: "Related bills from earlier sessions linked to current ones by your agency's rules, with past analyses on hand." },
+      { icon: "checkcircle", title: "Flexible approvals", text: "Single or multi-step approvals that follow your agency's lines of authority, with backup coverage so nothing stalls." },
+      { icon: "chart", title: "Customizable dashboards", text: "Workloads, status and overdue actions, tailored to each team and to leadership." },
+      { icon: "shieldcheck", title: "Government-grade security", text: "U.S.-based hosting and support, role-based access, encryption at rest and in transit, and FedRAMP-authorized cloud infrastructure." },
+      { icon: "sparkles", title: "AI agents and skills", text: "AI assistance built into your legislative workflow, set up for the work your agency needs it to do." },
+    ],
+  },
+  why: {
+    title: "Pre-built to start fast. Configured to fit your process.",
+    items: [
+      { title: "No workarounds needed", text: "Off-the-shelf tools often force your process to fit the tool. This application is tailored to your agency's workflows and fully customizable, so teams don't have to change how they work." },
+      { title: "Faster, lower-cost delivery", text: "Our accelerator comes with the most common capabilities pre-built." },
+      { title: "Proven at large state agencies", text: "Refined across multiple implementations." },
+    ],
+    visual: "Workloads, status and overdue actions for a legislative team",
+  },
+  caseStudies: {
+    title: "How other agencies put it to work.",
+    slugs: [
+      { slug: "state-transportation-legislative-tracking", label: "Large State Transportation Agency" },
+      { slug: "state-public-safety-legislative-tracking", label: "Large State Public Safety Agency" },
+      { slug: "state-education-legislative-tracking", label: "Large State Education Agency" },
+    ],
+  },
+  closing: "Be ready before the gavel drops.",
+}
+
+export const publicSectorSolutions = [grantsManagement, legislativeTracking]

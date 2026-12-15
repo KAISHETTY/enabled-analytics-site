@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { publicSectorSolutions } from "@/lib/public-sector-solutions"
+import { DynamicIcon } from "@/components/ea/icon"
 import { groupByFocusArea, publicSectorFocusAreas } from "@/lib/case-studies"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
@@ -33,8 +36,8 @@ const PILLARS = [
   },
 ]
 
-const SPECIALIZATIONS = [
-  { title: "Grants Management", text: "Connect applications, reviews, awards, and reporting so staff can manage the grant lifecycle with less administrative effort and clearer visibility into funding and program performance." },
+const SPECIALIZATIONS: { title: string; text: string; href?: string }[] = [
+  { title: "Grants Management", href: "/industries/public-sector/grants-management", text: "Connect applications, reviews, awards, and reporting so staff can manage the grant lifecycle with less administrative effort and clearer visibility into funding and program performance." },
   { title: "Real Estate Services", text: "Bring property-related requests, approvals, payments, renewals, and obligations into a connected process that helps teams coordinate work and keep commitments on track." },
   { title: "Digital Front Door", text: "Give residents and businesses one connected place to find services, submit requests, and check progress, with each interaction connected to the staff and systems that deliver the service." },
   { title: "Enterprise Contract Management", text: "Connect contract requests, reviews, approvals, and ongoing obligations to reduce manual handoffs and give teams clearer visibility across the contract lifecycle." },
@@ -69,6 +72,31 @@ export default function PublicSectorPage() {
           </p>
           <p>Whether you are addressing an immediate operational need or planning a broader modernization initiative, let’s discuss your priorities.</p>
         </Reveal>
+      </Section>
+
+      {/* Jira EW-8: the specialty application pages, also listed under Public Sector in the Industries menu. */}
+      <Section className="pt-0 md:pt-0" aria-labelledby="specialty-apps-title">
+        <h2 id="specialty-apps-title" className="sr-only">Specialty applications</h2>
+        <RevealGroup className="grid gap-6 md:grid-cols-2">
+          {publicSectorSolutions.map((p) => (
+            <RevealItem key={p.href} className="h-full">
+              <Link href={p.href} className="group/sp relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift md:p-8">
+                <span aria-hidden="true" className="absolute -top-16 -right-16 size-48 rounded-full bg-brand-50 blur-2xl transition-colors group-hover/sp:bg-brand-100" />
+                <span className="relative flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-brand-600 text-white">
+                    <DynamicIcon name={p.visual === "grants" ? "wallet" : "scale"} className="size-5" />
+                  </span>
+                  <span className="font-mono text-xs tracking-[0.12em] text-brand-600 uppercase">{p.hero.eyebrow}</span>
+                </span>
+                <span className="relative mt-5 font-heading text-2xl leading-snug font-bold text-ink">{p.hero.title}</span>
+                <span className="relative mt-3 leading-relaxed text-ink-muted">{p.hero.lead}</span>
+                <span className="relative mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-brand-700">
+                  Explore {p.label} <ArrowIcon className="transition-transform group-hover/sp:translate-x-0.5" />
+                </span>
+              </Link>
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </Section>
 
       <Section tone="tint">
@@ -113,6 +141,11 @@ export default function PublicSectorPage() {
                 <span className="font-mono text-sm font-medium text-brand-600">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-xl font-bold">{s.title}</h3>
                 <p className="mt-3 leading-relaxed">{s.text}</p>
+                {s.href && (
+                  <Link href={s.href} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700">
+                    Explore {s.title} <ArrowIcon />
+                  </Link>
+                )}
               </article>
             </RevealItem>
           ))}

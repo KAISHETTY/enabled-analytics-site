@@ -120,6 +120,21 @@ function DesktopNav({ pathname }: { pathname: string }) {
                               <ArrowIcon className="size-3.5 shrink-0 -translate-x-1 opacity-0 transition-all group-hover/nl:translate-x-0 group-hover/nl:opacity-100" />
                             </Link>
                           </NM.Link>
+                          {/* Sub-pages (e.g. Public Sector › Grants Management), indented under their parent. */}
+                          {c.children && (
+                            <ul className="mb-1 ml-5 border-l border-brand-100 pl-2">
+                              {c.children.map((g) => (
+                                <li key={g.href}>
+                                  <NM.Link asChild active={pathname === g.href}>
+                                    <Link href={g.href} className="group/nl flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-[0.9rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:bg-brand-50 data-[active]:bg-brand-50 data-[active]:text-brand-700">
+                                      {g.label}
+                                      <ArrowIcon className="size-3 shrink-0 -translate-x-1 opacity-0 transition-all group-hover/nl:translate-x-0 group-hover/nl:opacity-100" />
+                                    </Link>
+                                  </NM.Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -216,6 +231,17 @@ function MobileNav({ pathname }: { pathname: string }) {
                             <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className="flex min-h-11 items-center rounded-lg px-3 text-ink-muted hover:bg-brand-50 hover:text-brand-700 aria-[current=page]:text-brand-700">
                               {c.label}
                             </Link>
+                            {c.children && (
+                              <ul className="ml-4 border-l border-brand-100 pl-2">
+                                {c.children.map((g) => (
+                                  <li key={g.href}>
+                                    <Link href={g.href} aria-current={pathname === g.href ? "page" : undefined} className="flex min-h-11 items-center rounded-lg px-3 text-[0.95rem] text-ink-muted hover:bg-brand-50 hover:text-brand-700 aria-[current=page]:text-brand-700">
+                                      {g.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>
