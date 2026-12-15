@@ -11,6 +11,7 @@ import { SectorCards, type Sector } from "@/components/story/sector-cards"
 import { ServiceCards } from "@/components/story/service-cards"
 import { CaseStudyCard } from "@/components/story/case-study-card"
 import { FeatureGrid } from "@/components/ea/feature-grid"
+import { SummitScene } from "@/components/story/summit-scene"
 import { ContactForm } from "@/components/forms/contact-form"
 
 /** Proof of experience: one Commercial and one Public Sector study (approved case studies). */
@@ -38,10 +39,16 @@ export default function HomePage() {
             <p className="max-w-2xl animate-in text-base leading-relaxed duration-700 fill-mode-both fade-in slide-in-from-bottom-3 sm:text-lg" style={{ animationDelay: "1300ms" }}>
               {homeCopy.lead}
             </p>
-            <div className="animate-in duration-700 fill-mode-both fade-in" style={{ animationDelay: "1450ms" }}>
-              <Button href="/contact" size="lg">
-                Contact Us <ArrowIcon />
-              </Button>
+            {/* Phones: the summit sits beside the button. Desktop: it stands to the right of the headline. (Replaces the longhorn, Dec 2026.) */}
+            <div className="flex w-full items-end justify-between gap-2 lg:block">
+              <div className="mb-4 shrink-0 animate-in duration-700 fill-mode-both fade-in lg:mb-0" style={{ animationDelay: "1450ms" }}>
+                <Button href="/contact" size="lg">
+                  Contact Us <ArrowIcon />
+                </Button>
+              </div>
+              <div className="-mr-3 w-[50%] max-w-[300px] animate-in duration-1000 fill-mode-both fade-in slide-in-from-bottom-4 sm:w-[42%] lg:!absolute lg:right-[2%] lg:bottom-0 lg:mr-0 lg:w-[min(40vw,560px)] lg:max-w-none" style={{ animationDelay: "900ms" }}>
+                <SummitScene id="home-summit" />
+              </div>
             </div>
           </div>
         </div>

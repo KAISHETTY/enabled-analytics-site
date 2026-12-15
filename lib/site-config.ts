@@ -5,7 +5,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.enabled
 
 /** `children` are sub-pages shown indented under their parent (e.g. Public Sector › Grants Management, Jira EW-8). */
 export type NavLink = { label: string; href: string; description?: string; children?: NavLink[] }
-/** The waving-longhorn card beside each menu's links. */
+/** The sky card (summit illustration) beside each menu's links. */
 export type NavFeature = { kicker: string; title: string; cta?: string; href?: string }
 export type NavItem = { label: string; href?: string; children?: NavLink[]; feature?: NavFeature }
 
