@@ -15,7 +15,7 @@ import { BillRecordPanel, GrantRecordPanel, GrantsDashboardPanel, LegislativeDas
 import { JsonLd } from "@/components/seo/json-ld"
 
 /** Card art for each case study (the mockup's image slots), by the client's line of work. */
-const CASE_ICON: Record<string, string> = {
+export const CASE_ICON: Record<string, string> = {
   "state-developmental-disabilities-council-grants": "heart",
   "state-land-natural-resources-grants": "globe",
   "state-emergency-communications-modernization": "radio",
@@ -107,7 +107,7 @@ export function SpecialtyLanding({ page }: { page: SpecialtyPage }) {
       {/* The solution */}
       <Section tone="tint" id="solution" className="scroll-mt-20">
         <SectionHeading index="02" eyebrow="The solution" title={page.solution.title} className="max-w-4xl" />
-        <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup className={page.solution.items.length % 3 === 0 ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-4"}>
           {page.solution.items.map((s) => (
             <RevealItem key={s.title} className="h-full">
               <article className="flex h-full flex-col rounded-[1.5rem] border border-line bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
@@ -124,22 +124,36 @@ export function SpecialtyLanding({ page }: { page: SpecialtyPage }) {
 
       {/* Why Enabled Analytics */}
       <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading index="03" eyebrow="Why Enabled Analytics" title={page.why.title} className="mb-8 md:mb-10" />
-            <RevealGroup as="ul" className="border-b border-ink/80">
+        {page.why.visual ? (
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <SectionHeading index="03" eyebrow="Why Enabled Analytics" title={page.why.title ?? "Why Enabled Analytics"} className="mb-8 md:mb-10" />
+              <RevealGroup as="ul" className="border-b border-ink/80">
+                {page.why.items.map((w) => (
+                  <RevealItem as="li" key={w.title} className="border-t border-ink/80 py-5">
+                    <h3 className="text-lg font-bold">{w.title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-ink-muted">{w.text}</p>
+                  </RevealItem>
+                ))}
+              </RevealGroup>
+            </div>
+            <SwingIn from="right">
+              <WhyVisual caption={page.why.visual} />
+            </SwingIn>
+          </div>
+        ) : (
+          <>
+            {page.why.title ? <SectionHeading index="03" eyebrow="Why Enabled Analytics" title={page.why.title} /> : <SectionHeading index="03" title="Why Enabled Analytics" />}
+            <RevealGroup as="ul" className="grid gap-x-10 md:grid-cols-3">
               {page.why.items.map((w) => (
-                <RevealItem as="li" key={w.title} className="border-t border-ink/80 py-5">
-                  <h3 className="text-lg font-bold">{w.title}</h3>
-                  <p className="mt-1.5 leading-relaxed text-ink-muted">{w.text}</p>
+                <RevealItem as="li" key={w.title} className="border-t-2 border-ink/80 py-6">
+                  <h3 className="text-xl leading-snug font-bold">{w.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-muted">{w.text}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
-          </div>
-          <SwingIn from="right">
-            <WhyVisual caption={page.why.visual} />
-          </SwingIn>
-        </div>
+          </>
+        )}
       </Section>
 
       {/* Case studies */}

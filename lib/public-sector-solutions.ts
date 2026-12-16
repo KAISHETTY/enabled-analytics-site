@@ -4,6 +4,8 @@
  * Copy is verbatim from the approved FINAL copy documents in the Website Redesign Content Hub
  * (SharePoint › Public Sector Specialty Landing Pages): GrantsMgmt_Copy_FINAL.docx (v7, approved 23 Nov 2026)
  * and LegTracking_Landing Page_Copy_FINAL.docx. Layout follows Mike's mockups in the same folders.
+ * Grants Management was then revised per Jira EW-21 (16 Dec 2026): new introduction, unsupported
+ * security and AI claims removed, new "Why Enabled Analytics" points without the illustration.
  */
 export type SolutionCard = { title: string; text: string; icon: string }
 
@@ -23,7 +25,8 @@ export type SpecialtyPage = {
   hero: { eyebrow: string; title: string; lead: string; visual: string }
   challenge: { title: string; items: { title: string; text: string }[] }
   solution: { title: string; items: SolutionCard[] }
-  why: { title: string; items: { title: string; text: string }[]; visual: string }
+  /** Without `title` the section is headed "Why Enabled Analytics"; without `visual` the points sit in a row, no illustration. */
+  why: { title?: string; items: { title: string; text: string }[]; visual?: string }
   caseStudies: { title: string; slugs: { slug: string; label: string }[] }
   closing: string
 }
@@ -35,13 +38,13 @@ export const grantsManagement: SpecialtyPage = {
   navText: "From application to closeout for state and local governments.",
   metaTitle: "Grants Management Application for State and Local Governments",
   metaDescription:
-    "A Salesforce application that connects the funding you receive to each grant you award, routing the work to the program staff, reviewers, finance staff, and approvers involved, from application to closeout.",
+    "Enabled Analytics helps state and local government agencies design, implement, and modernize Salesforce grants management solutions. From application intake and reviews to awards, reporting, and closeout, we help organizations simplify administration, connect processes, and improve visibility across grant programs.",
   focusArea: "Grants Management",
   visual: "grants",
   hero: {
     eyebrow: "Grants Management Application for State and Local Governments",
     title: "More time working with your grantees. Less time tracking what's due.",
-    lead: "A Salesforce application that connects the funding you receive to each grant you award, routing the work to the program staff, reviewers, finance staff, and approvers involved, from application to closeout.",
+    lead: "Enabled Analytics helps state and local government agencies design, implement, and modernize Salesforce grants management solutions. From application intake and reviews to awards, reporting, and closeout, we help organizations simplify administration, connect processes, and improve visibility across grant programs.",
     visual: "A grant record showing its payment schedule, required reports and funding source balance",
   },
   challenge: {
@@ -62,18 +65,14 @@ export const grantsManagement: SpecialtyPage = {
       { icon: "calendar", title: "Payment schedules tied to deliverables", text: "Installment payments tied to each grant's milestones and required reports, with amendments tracked and reminders when items run overdue." },
       { icon: "database", title: "Funding source tracking", text: "Amounts awarded, paid, remaining and due on each grant, rolled up by program to the funding you received, with two-way financial system integration." },
       { icon: "chart", title: "Customizable dashboards", text: "Applications in review, upcoming deadlines, overdue reports, spending against program budgets and program results, for each team and for leadership." },
-      { icon: "shieldcheck", title: "Government-grade security", text: "U.S.-based hosting and support, role-based access, encryption at rest and in transit, and FedRAMP-authorized cloud infrastructure." },
-      { icon: "sparkles", title: "AI agents and skills", text: "AI assistance built into the grants workflow, set up for the work your team needs it to do." },
     ],
   },
   why: {
-    title: "Pre-built to start fast. Configured to fit your process.",
     items: [
-      { title: "No workarounds needed", text: "Off-the-shelf tools often force your process to fit the tool. This application is tailored to your workflows and fully customizable, so teams don't have to change how they work." },
-      { title: "Faster, lower-cost delivery", text: "Implementation starts from a working grants foundation, not a blank application." },
-      { title: "Proven in state and local government", text: "Refined across numerous implementations." },
+      { title: "Public Sector Experience", text: "Experience implementing and modernizing Salesforce grants management solutions for state agencies and public education organizations." },
+      { title: "Solutions Tailored to Your Programs", text: "Design and configure Salesforce solutions around grant programs, review processes, reporting requirements, and agency workflows." },
+      { title: "Salesforce Engineering & Integration", text: "Connect grants management processes with existing systems and data while supporting maintainable, scalable solutions." },
     ],
-    visual: "Upcoming deadlines, overdue reports and spending by program",
   },
   caseStudies: {
     title: "Selected work from state and local teams.",
