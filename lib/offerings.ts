@@ -28,6 +28,8 @@ export type Offering = {
   processTitle: string
   process: Step[]
   processText: string
+  /** Show each process step's text on hover (inline on touch screens) instead of under the title. */
+  processHover?: boolean
   /** "When it helps", "Example workflows", etc. */
   extra?: { title: string; note?: string; items: string[] }
   /** Further short chip rows shown on the page (e.g. "What we connect"). */
@@ -60,12 +62,12 @@ export const offerings: Offering[] = [
       { title: "Engineering & integration", text: "Build connected Salesforce and enterprise capabilities.", icon: "cable" },
       { title: "Reusable patterns", text: "Use established design patterns, reusable components, and accelerators where appropriate to support efficient delivery.", icon: "recycle" },
       { title: "Quality & release readiness", text: "Support testing, security requirements, deployment planning, and user readiness to help prepare solutions for production.", icon: "shieldcheck" },
-      { title: "Data Migration & Readiness", text: "Prepare, migrate, and validate data to support Salesforce implementations, integrations, and business operations.", icon: "database" },
+      { title: "Data migration & readiness", text: "Prepare, migrate, and validate data to support Salesforce implementations, integrations, and business operations.", icon: "database" },
     ],
     processTitle: "Delivery steps",
     process: [{ title: "Understand" }, { title: "Shape" }, { title: "Build" }, { title: "Validate" }, { title: "Launch" }, { title: "Transition & Support" }],
     processText: "We establish the business context, shape the architecture, engineer the solution, validate it against real workflows, launch with the right controls and support continuous improvement after go-live.",
-    why: ["Reusable methods", "Industry context", "Data Migration & Readiness"],
+    why: ["Reusable methods", "Industry context", "Data migration & readiness"],
     cta: "Discuss Your Transformation",
     ctaHeading: "Discuss your project",
   },
@@ -82,19 +84,24 @@ export const offerings: Offering[] = [
     heroLead: "Operate reliably. Improve continuously. Keep your Salesforce ecosystem dependable while making it easier to maintain, adapt and scale.",
     overviewTitle: "Support that protects today and improves tomorrow.",
     overviewBody:
-      "Enabled Analytics provides day-to-day platform support with access to engineers who understand architecture, integrations, data, DevOps, Agentforce and related technologies. Beyond issue resolution, we help identify root causes, address technical debt, improve adoption and prioritize enhancements that advance business goals.",
+      "Enabled Analytics provides ongoing Salesforce support and engineering expertise to help organizations maintain, enhance, and adapt their Salesforce environments. Beyond resolving issues and completing requests, we provide technical guidance on Salesforce releases, technical debt, and opportunities to improve existing functionality. Our approach combines responsive support with proactive recommendations aligned with each client's business needs.",
     capabilitiesTitle: "What we support",
     capabilities: [
-      { title: "Platform operations", text: "Respond to issues and maintain service continuity.", icon: "headset" },
-      { title: "Specialist engineering", text: "Troubleshoot complex cross-platform, data and integration problems.", icon: "cable" },
-      { title: "Proactive optimization", text: "Identify recurring friction, technical debt and automation opportunities.", icon: "trending" },
-      { title: "Governance & visibility", text: "Use service measures, reviews and improvement backlogs to guide decisions.", icon: "chart" },
-      { title: "Responsible AI support", text: "Use AI for triage, summaries or knowledge retrieval where approved by customers.", icon: "sparkles" },
+      { title: "Platform Support", text: "Address Salesforce issues, support requests, and maintenance needs to help keep business-critical functionality operating effectively.", icon: "headset" },
+      { title: "Specialist Engineering", text: "Troubleshoot complex Salesforce, integration, and data challenges, and support enhancements as needed.", icon: "cable" },
+      { title: "Proactive Optimization", text: "Identify recurring issues, technical debt considerations, and opportunities to improve existing functionality and business processes.", icon: "trending" },
+      { title: "Salesforce Release Guidance", text: "Help clients understand relevant Salesforce seasonal releases, new features, and potential impacts to their environments.", icon: "calendar" },
+      { title: "Technical Guidance & Collaboration", text: "Work with client teams to evaluate technical challenges, discuss recommendations, and support informed decisions about their Salesforce environment.", icon: "handshake" },
     ],
     processTitle: "Support and improvement cycle",
-    process: [{ title: "Transition & Baseline" }, { title: "Operate & Resolve" }, { title: "Optimize & Enhance" }, { title: "Measure & Improve" }],
-    processText: "We establish support context and service expectations, maintain operations, prioritize improvements and measure progress through regular reviews.",
-    extra: { title: "How progress is managed", items: ["Service measures", "Health reviews", "Improvement backlog"] },
+    process: [
+      { title: "Onboard & Understand", text: "Understand the Salesforce environment, existing processes, known issues, and support expectations." },
+      { title: "Support & Resolve", text: "Address support requests, troubleshoot issues, and resolve technical challenges." },
+      { title: "Advise & Enhance", text: "Provide guidance on Salesforce releases, technical debt, and improvements; implement enhancements as agreed." },
+      { title: "Adapt & Improve", text: "Adjust support priorities and recommend improvements as business needs and Salesforce capabilities evolve." },
+    ],
+    processText: "Our support approach combines day-to-day issue resolution with ongoing technical guidance. We work with client teams to understand their environment, address support needs, and identify opportunities for improvement.",
+    processHover: true,
     why: WHY_EA,
     cta: "Talk About Managed Support",
     ctaHeading: "Connect with support",

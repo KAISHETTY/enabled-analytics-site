@@ -78,7 +78,7 @@ export function OfferingPage({ o, children }: { o: Offering; children?: React.Re
 
       <Section tone="tint" className="overflow-hidden">
         <SectionHeading index={idx()} eyebrow="Process" title={o.processTitle} lead={o.processText} />
-        <StepRoad steps={o.process} columns={cols} />
+        <StepRoad steps={o.process.map((s) => (o.processHover ? { title: s.title, detail: s.text } : { title: s.title, body: s.text }))} columns={cols} />
       </Section>
 
       <Section>

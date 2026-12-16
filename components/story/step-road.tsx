@@ -1,10 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { Info } from "lucide-react"
 import { m, useMotionTemplate, useScroll, useSpring, useTransform, type Variants } from "framer-motion"
 import { cn } from "@/lib/utils"
 
-export type RoadStep = { kicker?: string; title: string; body?: React.ReactNode }
+/** `detail` is shown on hover/focus over the card (inline on touch screens, which cannot hover). */
+export type RoadStep = { kicker?: string; title: string; body?: React.ReactNode; detail?: string }
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -54,7 +56,13 @@ export function StepRoad({ steps, columns = 3, className }: { steps: RoadStep[];
           >
             {i + 1}
           </m.span>
-          <div className="group/step relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+          <div
+            tabIndex={s.detail ? 0 : undefined}
+            className={cn(
+              "group/step relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift",
+              s.detail && "outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [@media(hover:hover)]:min-h-[13rem]"
+            )}
+          >
             {s.kicker && (
               <m.p variants={item} className="font-mono text-[0.6875rem] tracking-[0.14em] text-brand-600 uppercase">
                 {s.kicker}
@@ -67,6 +75,20 @@ export function StepRoad({ steps, columns = 3, className }: { steps: RoadStep[];
               <m.div variants={item} className="mt-3 flex-1 text-[0.9375rem] leading-relaxed">
                 {s.body}
               </m.div>
+            )}
+            {s.detail && (
+              <>
+                <m.p variants={item} className="mt-3 text-[0.9375rem] leading-relaxed [@media(hover:hover)]:hidden">
+                  {s.detail}
+                </m.p>
+                <span aria-hidden="true" className="mt-auto hidden items-center gap-1.5 pt-4 text-xs font-semibold text-brand-700 [@media(hover:hover)]:inline-flex">
+                  <Info className="size-3.5" /> Hover for details
+                </span>
+                <div className="pointer-events-none absolute inset-0 z-10 hidden translate-y-3 flex-col justify-center bg-gradient-to-br from-brand-600 to-brand-800 p-6 text-white opacity-0 transition-all duration-300 group-focus-visible/step:translate-y-0 group-focus-visible/step:opacity-100 group-hover/step:translate-y-0 group-hover/step:opacity-100 [@media(hover:hover)]:flex">
+                  <p className="font-heading text-lg leading-snug font-bold text-white">{s.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-50">{s.detail}</p>
+                </div>
+              </>
             )}
             <m.span
               aria-hidden="true"
