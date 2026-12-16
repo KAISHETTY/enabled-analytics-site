@@ -76,7 +76,7 @@ export const offerings: Offering[] = [
     icon: "headset",
     image: "/images/photos/support-monitoring.webp",
     summary: "Keep platforms dependable while resolving issues, reducing technical debt and improving performance over time.",
-    overviewText: "Operate reliably and improve continuously with platform support, specialist engineering, health reviews and a prioritized improvement roadmap.",
+    overviewText: "Keep your Salesforce environment running effectively while adapting to changing business needs. Our team provides ongoing support, enhancements, and technical guidance, including Salesforce release updates, technical debt considerations, and opportunities to improve existing functionality.",
     metaDescription: "Managed Support & Optimization from Enabled Analytics: platform operations, specialist engineering, proactive optimization and governance for Salesforce.",
     heroTitle: "Operate reliably. Improve continuously.",
     heroLead: "Operate reliably. Improve continuously. Keep your Salesforce ecosystem dependable while making it easier to maintain, adapt and scale.",
@@ -106,7 +106,7 @@ export const offerings: Offering[] = [
     icon: "users",
     image: "/images/photos/staff-augmentation.webp",
     summary: "Bring experienced engineers close to evolving business problems, backed by Enabled Analytics’ wider specialist teams.",
-    overviewText: "Put experienced engineers alongside customer teams to understand complex problems, validate options and own solutions through production.",
+    overviewText: "Bring experienced engineers closer to your business teams to understand complex challenges, evaluate solutions, and support implementation through deployment.",
     metaDescription: "Forward-Deployed Engineering from Enabled Analytics: experienced engineers embedded with your teams, backed by specialists in Salesforce, data, integration and AI.",
     heroTitle: "Engineering close to the problem.",
     heroLead: "Engineering close to the problem. Experienced engineers work alongside your teams to understand evolving needs, test solutions quickly and take ownership through delivery.",
@@ -135,7 +135,7 @@ export const offerings: Offering[] = [
     icon: "sparkles",
     image: "/images/photos/applied-ai.webp",
     summary: "Help clients evaluate and implement practical AI use cases using Salesforce Agentforce or other client-approved AI technologies, aligned with their business needs, security requirements, and existing systems.",
-    overviewText: "Identify useful AI opportunities and deliver trusted, governed agents and automations within real enterprise processes.",
+    overviewText: "Help organizations identify and implement practical AI use cases using Salesforce Agentforce or other approved AI technologies, aligned with business objectives, available capabilities, and security requirements.",
     metaDescription: "Agentforce & Applied AI from Enabled Analytics: trusted, governed AI agents and automations designed into real business workflows.",
     heroTitle: "Put trusted AI to work in real business workflows.",
     heroLead: "Put trusted AI to work in real business workflows. Move from AI ideas and demonstrations to secure, governed solutions designed for production.",
@@ -173,12 +173,13 @@ export const getOffering = (slug: string) => offerings.find((o) => o.slug === sl
 export const servicesOverview = {
   heroTitle: "Engineering-led services from idea through ongoing operations.",
   heroLead:
-    "We start with the workflow and the outcome, then bring the right mix of industry knowledge, Salesforce architecture, data, integration, applied AI and engineering expertise. Our teams can help design, deliver, support and continuously improve business-critical solutions.",
+    "We start by understanding your business processes and goals, then bring together the right combination of industry experience, Salesforce architecture, development, data, and integration expertise. From implementation and modernization to ongoing support and optimization, our teams help organizations build and maintain solutions that meet their evolving business needs.",
   coreTitle: "The right expertise for every stage.",
   crossTitle: "One approach, connected capabilities.",
   crossBody:
-    "Our delivery model brings together business understanding, architecture, Salesforce engineering, data and integration, testing, DevOps, security and operational support. We reuse proven patterns where they fit and engineer what is unique to each customer.",
+    "Our delivery approach brings together the expertise each project needs, from business architecture and Salesforce engineering to data, integrations, testing, security, and operational support. We apply proven methods and reusable components where appropriate, tailoring each solution to the client's requirements.",
   crossChips: ["Industry", "Architecture", "Salesforce", "Data", "AI", "Testing", "Operations"],
+  approachBody: "Reuse the proven. Engineer the unique. Our delivery approach combines industry understanding, Salesforce expertise, and disciplined engineering to build solutions tailored to each organization's needs.",
 }
 
 export const howWeDeliver = {
