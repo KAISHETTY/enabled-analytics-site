@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
     role: "IT Director",
     clouds: ["Salesforce Implementation", "CoE Teams"],
     challenge: "A manufacturer needed a Salesforce project delivered on time, without the pitfalls that could derail it, and fitted to its unique business processes.",
-    solution: ["Took time to fully comprehend the client’s business processes", "Planned in detail to surface potential pitfalls and challenges early", "Applied structured risk management throughout delivery"],
+    solution: ["Conducted detailed discovery, identified delivery risks early, and aligned the implementation with the client's business processes", "Planned in detail to surface potential pitfalls and challenges early", "Applied structured risk management throughout delivery"],
     outcomes: ["High-quality work delivered on time", "Expectations exceeded “in every way possible”", "A lasting impact on the company"],
     metrics: [],
     testimonialId: "manufacturing-it-director",
