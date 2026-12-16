@@ -230,19 +230,19 @@ export const howWeDeliver = {
 export type IndustryLink = { slug: string; href: string; title: string; icon: "landmark" | "radio" | "building"; text: string; link: string }
 
 export const industryLinks: IndustryLink[] = [
-  { slug: "public-sector", href: "/industries/public-sector", title: "Public Sector", icon: "landmark", text: "Modernize grants, constituent services and government workflows with secure, maintainable Salesforce solutions.", link: "Explore Public Sector" },
-  { slug: "telecommunications", href: "/industries/telecommunications", title: "Telecommunications", icon: "radio", text: "Connect complex product, sales, order and service processes with Salesforce Communications Cloud and related technologies.", link: "Explore Telecommunications" },
-  { slug: "commercial", href: "/industries/commercial", title: "Commercial", icon: "building", text: "Improve customer-facing and operational workflows across sales, service, data and connected business systems.", link: "Explore Commercial" },
+  { slug: "public-sector", href: "/industries/public-sector", title: "Public Sector", icon: "landmark", text: "Modernize grants management, legislative tracking, and government operations with Salesforce solutions tailored to agency needs.", link: "Explore Public Sector" },
+  { slug: "telecommunications", href: "/industries/telecommunications", title: "Telecommunications", icon: "radio", text: "Simplify complex product, sales, order, and service processes using Salesforce Communications Cloud and related technologies.", link: "Explore Telecommunications" },
+  { slug: "commercial", href: "/industries/commercial", title: "Commercial", icon: "building", text: "Connect sales, customer service, data, and business operations through Salesforce solutions designed around how your teams work.", link: "Explore Commercial" },
 ]
 
 export const industriesLanding = {
   heroTitle: "Industry expertise that strengthens delivery.",
-  heroLead: "Every industry has its own operating realities. Enabled Analytics combines specialist engineering with practical industry knowledge to modernize workflows and support long-term operations.",
+  heroLead: "Every industry has unique business processes, challenges, and requirements. Enabled Analytics combines Salesforce expertise, specialist engineering, and practical industry knowledge to design and deliver solutions that support each organization's goals.",
   why: [
-    { title: "Real-world workflows", icon: "route" },
-    { title: "Regulatory needs", icon: "shieldcheck" },
-    { title: "Connected systems", icon: "cable" },
-    { title: "Lasting outcomes", icon: "trending" },
+    { title: "Real-world workflows", text: "Understand how teams work today and identify opportunities to simplify processes and improve efficiency.", icon: "route" },
+    { title: "Regulatory needs", text: "Consider industry-specific requirements, organizational policies, and data security needs when designing solutions.", icon: "shieldcheck" },
+    { title: "Connected systems", text: "Design solutions that work with existing applications, data sources, and business processes.", icon: "cable" },
+    { title: "Lasting outcomes", text: "Build maintainable solutions that support current business needs and adapt as requirements evolve.", icon: "trending" },
   ] as Card[],
 }
 
