@@ -36,7 +36,7 @@ export default function HowWeDeliverPage() {
       </Section>
 
       <Section tone="tint" className="overflow-hidden">
-        <SectionHeading index="02" eyebrow="Our delivery approach" title="One delivery framework" lead="From business need to ongoing operation and improvement." />
+        <SectionHeading index="02" eyebrow="Our delivery approach" title="One delivery framework" lead={d.frameworkLead} />
         <StepRoad steps={d.framework} columns={6} />
       </Section>
 
@@ -54,7 +54,7 @@ export default function HowWeDeliverPage() {
 
       <Section>
         <SectionHeading index="05" eyebrow="Services" title="Applied across every offering" />
-        <RelatedServices current="how-we-deliver" />
+        <RelatedServices current="how-we-deliver" texts={d.serviceText} />
       </Section>
 
       <CTABanner title="Talk with our team" lead="Tell us about your project in brief and we’ll connect you to one of our specialists." primary={{ label: "Contact Us", href: "/contact" }} />

@@ -27,8 +27,8 @@ export function ChipRow({ items }: { items: string[] }) {
 }
 
 /** The other service offerings plus How We Deliver, for the "Related services" block. */
-export function RelatedServices({ current }: { current?: string }) {
-  const items = [...offerings.filter((o) => o.slug !== current).map((o) => ({ href: o.href, title: o.title, text: o.summary, icon: o.icon })), ...(current === "how-we-deliver" ? [] : [{ href: howWeDeliver.href, title: howWeDeliver.title, text: howWeDeliver.heroLead, icon: "route" }])]
+export function RelatedServices({ current, texts }: { current?: string; texts?: Record<string, string> }) {
+  const items = [...offerings.filter((o) => o.slug !== current).map((o) => ({ href: o.href, title: o.title, text: texts?.[o.slug] ?? o.summary, icon: o.icon })), ...(current === "how-we-deliver" ? [] : [{ href: howWeDeliver.href, title: howWeDeliver.title, text: howWeDeliver.heroLead, icon: "route" }])]
   return (
     <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((s) => (

@@ -203,19 +203,27 @@ export const howWeDeliver = {
   href: "/services/how-we-deliver",
   title: "How We Deliver",
   heroTitle: "Reuse the proven. Engineer the unique.",
-  heroLead: "Reuse the proven. Engineer the unique. Our delivery model combines industry understanding, disciplined engineering and appropriate AI to turn business priorities into solutions that last.",
+  heroLead: "Reuse the proven. Engineer the unique. Our delivery approach combines industry experience, Salesforce expertise, and disciplined engineering to turn business needs into scalable, maintainable solutions.",
   overviewTitle: "One team around the business outcome.",
   overviewBody:
-    "We combine the right specialists across business architecture, Salesforce, data, integration, security, QA, DevOps, AI and ongoing operations. Proven methods and accelerators provide a starting point; our engineers design and build the parts that are unique to each organization.",
+    "We bring together the expertise each project needs, from business and solution architecture to Salesforce development, integrations, data, testing, and deployment. Our teams work closely with clients to understand their requirements, apply proven approaches and reusable components where appropriate, and develop solutions tailored to their business needs.",
+  frameworkLead:
+    "Our delivery approach provides a structured foundation while allowing us to adapt to each client's project requirements, technology environment, and delivery methodology. The activities and level of ongoing support are determined by the scope of each engagement.",
   principles: [
     { title: "Start with the workflow", text: "Define outcomes and understand user needs.", icon: "route" },
     { title: "Bring the right specialists", text: "Assemble connected architecture and engineering disciplines.", icon: "users" },
-    { title: "Reuse responsibly", text: "Apply proven assets while protecting customer and Enabled Analytics IP.", icon: "recycle" },
-    { title: "Keep people accountable", text: "Use AI with customer approval and human review.", icon: "handshake" },
-    { title: "Engineer for operations", text: "Include quality, security, adoption and maintainability from the start.", icon: "shieldcheck" },
+    { title: "Reuse responsibly", text: "Apply proven patterns, frameworks, and reusable components where they provide value and fit the client's requirements.", icon: "recycle" },
+    { title: "Collaborate & communicate", text: "Maintain open communication, clarify responsibilities, and work closely with client stakeholders throughout delivery.", icon: "handshake" },
+    { title: "Engineer for operations", text: "Consider quality, security requirements, maintainability, user readiness, and operational needs throughout delivery.", icon: "shieldcheck" },
   ] as Card[],
-  framework: [{ title: "Understand" }, { title: "Shape" }, { title: "Build" }, { title: "Validate" }, { title: "Launch" }, { title: "Operate & Improve" }] as Step[],
-  builtIn: ["Quality", "Security", "Adoption", "Maintainability", "Operational readiness"],
+  framework: [{ title: "Understand" }, { title: "Shape" }, { title: "Build" }, { title: "Validate" }, { title: "Launch" }, { title: "Transition & Support" }] as Step[],
+  builtIn: ["Quality", "Security", "User Readiness", "Maintainability", "Operational readiness"],
+  /** Card text for the "Applied across every offering" section (Jira EW-18); others fall back to the offering summary. */
+  serviceText: {
+    support: "Support Salesforce operations, resolve issues, deliver enhancements, and provide proactive guidance on Salesforce releases, technical debt, and improvement opportunities.",
+    "forward-deployed-engineering": "Work closely with client teams to understand complex challenges, evaluate solutions, and provide hands-on engineering expertise.",
+    agentforce: "Help clients evaluate and implement AI use cases using Salesforce Agentforce or other approved AI technologies, aligned with available capabilities and business needs.",
+  } as Record<string, string>,
   cta: "Start a Conversation",
 }
 
