@@ -70,8 +70,10 @@ export function OfferingPage({ o, children }: { o: Offering; children?: React.Re
       <Section className="pt-6 md:pt-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <SectionHeading index={idx()} eyebrow="Overview" title={o.overviewTitle} className="mb-0 md:mb-0" />
-          <Reveal className="text-lg leading-relaxed">
-            <p>{o.overviewBody}</p>
+          <Reveal className="space-y-4 text-lg leading-relaxed">
+            {o.overviewBody.split("\n\n").map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </Reveal>
         </div>
       </Section>
@@ -88,8 +90,19 @@ export function OfferingPage({ o, children }: { o: Offering; children?: React.Re
 
       {o.extra && (
         <Section tone="tint">
-          <SectionHeading index={idx()} eyebrow={o.extra.title} title={o.extra.title} lead={o.extra.note} />
-          <ChipRow items={o.extra.items} />
+          <SectionHeading index={idx()} eyebrow={o.extra.title} title={o.extra.heading ?? o.extra.title} lead={o.extra.note} />
+          {o.extra.list ? (
+            <RevealGroup as="ul" className="grid max-w-4xl gap-4 sm:grid-cols-2">
+              {o.extra.items.map((t) => (
+                <RevealItem as="li" key={t} className="flex items-start gap-3 text-lg leading-relaxed">
+                  <Check aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-brand-600" strokeWidth={3} />
+                  {t}
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          ) : (
+            <ChipRow items={o.extra.items} />
+          )}
         </Section>
       )}
 

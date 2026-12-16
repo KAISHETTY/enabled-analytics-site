@@ -22,6 +22,7 @@ export type Offering = {
   heroTitle: string
   heroLead: string
   overviewTitle: string
+  /** Paragraphs are separated by a blank line. */
   overviewBody: string
   capabilitiesTitle: string
   capabilities: Card[]
@@ -31,7 +32,8 @@ export type Offering = {
   /** Show each process step's text on hover (inline on touch screens) instead of under the title. */
   processHover?: boolean
   /** "When it helps", "Example workflows", etc. */
-  extra?: { title: string; note?: string; items: string[] }
+  /** `heading` overrides the section title (eyebrow stays `title`); `list` shows a plain bulleted list instead of chips. */
+  extra?: { title: string; heading?: string; note?: string; items: string[]; list?: boolean }
   /** Further short chip rows shown on the page (e.g. "What we connect"). */
   rows?: { title: string; items: string[] }[]
   why: string[]
@@ -116,23 +118,40 @@ export const offerings: Offering[] = [
     overviewText: "Bring experienced engineers closer to your business teams to understand complex challenges, evaluate solutions, and support implementation through deployment.",
     metaDescription: "Forward-Deployed Engineering from Enabled Analytics: experienced engineers embedded with your teams, backed by specialists in Salesforce, data, integration and AI.",
     heroTitle: "Engineering close to the problem.",
-    heroLead: "Engineering close to the problem. Experienced engineers work alongside your teams to understand evolving needs, test solutions quickly and take ownership through delivery.",
+    heroLead: "Experienced engineers work closely with your business and technology teams to understand complex challenges, evaluate solutions, and provide hands-on engineering expertise aligned with your project needs.",
     overviewTitle: "Embedded context. Backed by specialist depth.",
     overviewBody:
-      "Forward-Deployed Engineering connects business teams, product owners and technical specialists around difficult or changing problems. Our engineers remain close to the operating context while drawing on Enabled Analytics specialists across Salesforce, architecture, data, integrations, AI, QA and DevOps. The goal is not to fill a seat. It is to make tangible progress on the problem.",
+      "Forward-Deployed Engineering brings technical expertise closer to the teams and processes it supports. Our engineers collaborate with business stakeholders, product owners, and technical teams to understand evolving challenges, evaluate solutions, and support hands-on delivery.\n\nDepending on project needs, they can collaborate with Enabled Analytics specialists across Salesforce architecture, development, data, integrations, testing, and DevOps.\n\nThe focus is on solving business and technical challenges, not simply adding resources.",
     capabilitiesTitle: "What this approach includes",
     capabilities: [
-      { title: "Embedded context", icon: "users" },
-      { title: "Rapid prototyping", icon: "zap" },
-      { title: "Engineering ownership", icon: "hammer" },
-      { title: "Specialist team access", icon: "layers" },
+      { title: "Embedded Collaboration", text: "Work closely with business and technical teams to understand requirements, challenges, and changing priorities.", icon: "users" },
+      { title: "Rapid Validation", text: "Evaluate approaches and develop prototypes when appropriate to help inform technical decisions.", icon: "zap" },
+      { title: "Hands-On Engineering", text: "Contribute directly to solution architecture, development, integrations, testing, and implementation activities.", icon: "hammer" },
+      { title: "Specialist Collaboration", text: "Bring in additional technical expertise from Enabled Analytics teams when needed and available within the engagement.", icon: "layers" },
     ],
     processTitle: "How it works",
-    process: [{ title: "Understand" }, { title: "Prototype" }, { title: "Validate" }, { title: "Engineer" }, { title: "Scale" }],
+    process: [
+      { title: "Understand", text: "Collaborate with stakeholders to understand business needs, existing systems, and technical challenges." },
+      { title: "Evaluate", text: "Explore potential solutions, using prototypes or proofs of concept when appropriate." },
+      { title: "Validate", text: "Review proposed approaches with stakeholders to confirm technical feasibility and business alignment." },
+      { title: "Engineer", text: "Design, develop, integrate, and test solutions based on agreed requirements and responsibilities." },
+      { title: "Transition", text: "Share technical knowledge, documentation, and implementation context to support ongoing ownership and maintenance." },
+    ],
     processText: "Start by working with stakeholders, test useful approaches, validate against real needs, engineer production-quality solutions and transfer knowledge as teams scale.",
-    extra: { title: "When it helps", items: ["Complex transformations", "Unclear AI opportunities", "New workflows or products", "Cross-system challenges", "Delivery efforts that need rapid validation and engineering ownership"] },
+    extra: {
+      title: "When it helps",
+      heading: "When Forward-Deployed Engineering Can Help",
+      list: true,
+      items: [
+        "Complex Salesforce implementations or transformations.",
+        "Evolving business requirements or technical challenges.",
+        "New workflows, integrations, or application functionality.",
+        "Cross-system challenges requiring specialized engineering.",
+        "Projects requiring close collaboration between business and technical teams.",
+      ],
+    },
     why: WHY_EA,
-    cta: "Explore Forward-Deployed Engineering",
+    cta: "Discuss Your Engineering Needs",
     ctaHeading: "Start a discussion",
   },
   {
