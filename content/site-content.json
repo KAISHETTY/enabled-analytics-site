@@ -234,27 +234,27 @@
     },
     "fourEs": {
       "title": "The Four E’s of Excellence",
-      "lead": "Experience, Expertise, Empowerment, and Excellence: our unique approach encompasses all four, enabling us to deliver exceptional solutions and outstanding services",
+      "lead": "Experience, Expertise, Empowerment, and Evolution: our unique approach encompasses all four, enabling us to deliver exceptional solutions and outstanding services",
       "items": [
         {
           "index": "E1",
           "title": "Experience",
-          "text": "Our certified and experienced team members bring high-value suggestions to the table that allow you to identify and remove bottlenecks."
+          "text": "Industry knowledge and practical Salesforce delivery experience."
         },
         {
           "index": "E2",
           "title": "Expertise",
-          "text": "With experience comes expertise. Our research and pre-built solutions help you accelerate processes and enjoy benefits from day one."
+          "text": "Specialized technical and solution architecture capabilities."
         },
         {
           "index": "E3",
           "title": "Empowerment",
-          "text": "We equip your team with the tools and knowledge they need to succeed, fostering a culture of continuous improvement and innovation."
+          "text": "Knowledge sharing and collaboration with client teams."
         },
         {
           "index": "E4",
           "title": "Evolution",
-          "text": "We follow the deployment with continuous Evolution of your implemented solution, to address the changing needs of the organization."
+          "text": "Supporting changing business needs through enhancements and modernization."
         }
       ],
       "closing": "When these elements come together, they form a comprehensive strategy that drives success. Our innovative solutions are crafted to tackle your unique business challenges, tailored precisely to your needs, and delivered by a team of dedicated professionals committed to excellence at every step"

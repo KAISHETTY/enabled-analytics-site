@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { about, home, site, team } from "@/lib/content"
+import { about, team } from "@/lib/content"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
 import { SectionHeading } from "@/components/ea/section-heading"
@@ -11,7 +11,7 @@ import { CTABanner } from "@/components/ea/cta-banner"
 import { GrowthSection } from "@/components/story/growth-section"
 import { CloudMark, CloudSeam } from "@/components/motion/sky-scene"
 import { journey } from "@/lib/trust"
-import { differentiators, orchestrator, overview } from "@/lib/overview"
+import { orchestrator } from "@/lib/overview"
 import { Orchestrator } from "@/components/story/orchestrator"
 import { Reveal, RevealGroup, RevealItem } from "@/components/ea/reveal"
 import { ArrowIcon, Button } from "@/components/ea/button"
@@ -30,6 +30,14 @@ const LIFE = [
   { src: "/images/life/india-office-celebration.webp", alt: "The India team celebrating together at the office", caption: "Celebrations at our India office", span: "col-span-2" },
 ]
 
+/** Jira EW-25 copy. */
+const WHO_WE_ARE = [
+  "Enabled Analytics is a Salesforce consulting partner helping public sector and commercial organizations implement, modernize, and optimize their Salesforce solutions.",
+  "Our teams combine industry experience, solution architecture, development, data, and integration expertise to address complex business challenges. We focus on understanding our clients' needs and delivering practical, maintainable solutions that support their business objectives.",
+]
+const WHY_ABOVE = "Enabled Analytics helps organizations connect Salesforce with the systems, data, and business processes they rely on. We bring together the right expertise to design integrated solutions that address business challenges and support long-term success."
+const WHY_BELOW = "Our Salesforce specialization is backed by industry experience, technical expertise, and established delivery practices. We leverage reusable frameworks and accelerators where appropriate, tailoring solutions to each client's unique requirements."
+
 export default function AboutPage() {
   return (
     <>
@@ -39,10 +47,9 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <SectionHeading index="01" eyebrow="Who we are" title="A hub of talented Salesforce experts" className="mb-0 md:mb-0" />
           <Reveal className="space-y-5 text-lg leading-relaxed">
-            {about.story.body.slice(1).map((p) => (
+            {WHO_WE_ARE.map((p) => (
               <p key={p.slice(0, 20)}>{p}</p>
             ))}
-            <p>{site.globalPresence}</p>
           </Reveal>
         </div>
         <Reveal className="mt-14">
@@ -67,25 +74,13 @@ export default function AboutPage() {
               Your <span className="accent-serif text-brand-600">{orchestrator.title.toLowerCase()}</span>
             </>
           }
-          lead={orchestrator.lead}
+          lead={WHY_ABOVE}
           align="center"
         />
         <Orchestrator items={orchestrator.items} />
         <Reveal className="mx-auto mt-14 max-w-3xl text-center text-lg leading-relaxed">
-          <p>{overview.focus}</p>
+          <p>{WHY_BELOW}</p>
         </Reveal>
-        <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {differentiators.map((d, i) => (
-            <RevealItem key={d.title}>
-              <article className="group/d h-full rounded-2xl border border-line bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
-                <p className="font-mono text-xs tracking-[0.14em] text-brand-600">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-lg font-bold">{d.title}</h3>
-                {d.points.length > 0 && <p className="mt-2 text-[0.9375rem] leading-relaxed">{d.points.join(" · ")}</p>}
-                <span aria-hidden="true" className="mt-4 block h-0.5 w-10 bg-brand-500 transition-all duration-500 group-hover/d:w-full" />
-              </article>
-            </RevealItem>
-          ))}
-        </RevealGroup>
       </Section>
 
       <Section tone="tint">
@@ -108,7 +103,7 @@ export default function AboutPage() {
         <SectionHeading
           index="04"
           eyebrow="Leadership"
-          title={team.groups[0].title}
+          title="Leadership Team"
           actions={
             <Button href="/team" variant="secondary">
               Meet the leadership <ArrowIcon />
@@ -170,7 +165,12 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
-      <CTABanner title={home.cta.title} primary={{ label: "Contact Us", href: "/contact" }} secondary={{ label: "Explore services", href: "/services" }} />
+      <CTABanner
+        title="Let’s build on your Salesforce investment."
+        lead="Whether you're planning a new implementation, modernizing an existing environment, or looking for ongoing Salesforce expertise, we'd like to learn more about your goals."
+        primary={{ label: "Contact Us", href: "/contact" }}
+        secondary={{ label: "Explore services", href: "/services" }}
+      />
     </>
   )
 }

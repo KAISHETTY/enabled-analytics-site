@@ -80,8 +80,8 @@ export const journey: Milestone[] = [
   {
     when: "Next",
     tag: "Agentic",
-    title: "The Agentforce practice",
-    text: "AI agents grounded in Data 360, built with the same CoE discipline, from readiness assessment to production.",
+    title: "Expanding into Agentforce & Applied AI",
+    text: "Enabled Analytics continues to expand its capabilities in Salesforce Agentforce and applied AI, helping clients evaluate and implement practical use cases using approved technologies and available platform capabilities.",
   },
 ]
 
