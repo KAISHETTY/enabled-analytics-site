@@ -269,7 +269,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Teams manually monitored live legislative sessions and reviewed legislative information to identify changes that might affect the agency. After that initial assessment, work moved through spreadsheets, emails, and manual follow-up, making it difficult to maintain clear assignments, see how long reviews had been outstanding, and assemble a reliable picture of progress across teams.",
     solution: [
-      "Built on the Enabled Analytics Legislative Tracking Accelerator to reduce development time and cost",
+      "Building on Salesforce legislative tracking functionality developed for previous government implementations, Enabled Analytics adapted and extended the solution to support the agency's legislative review and reporting requirements.",
       "Integrated detailed legislative information and legacy bill data with the agency’s review process",
       "Automated routing and assignments that direct reviews to the appropriate teams",
       "Defined workflows for each analysis, with aging visibility to identify outstanding work",
@@ -303,7 +303,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Teams manually monitored live legislative sessions and translated their findings into work for the appropriate teams. Coordination depended on emails, spreadsheets, and manual follow-up, so assignments, outstanding responses, and aging work were difficult to oversee. Teams also needed to track each bill version separately and assess how proposed legislation would affect funding requirements.",
     solution: [
-      "Built on the Enabled Analytics Legislative Tracking Accelerator to reduce development time and cost",
+      "Building on Salesforce legislative tracking functionality developed for previous government implementations, Enabled Analytics adapted and extended the solution to support the agency's legislative review and reporting requirements.",
       "Integrated detailed information from a legislative information service with the agency’s internal review process",
       "Automated routing and assignments, with workflows, aging visibility, and reporting for follow-up and oversight",
       "Related bill versions grouped together, each version keeping its own review workflow",
@@ -337,7 +337,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Monitoring legislation and coordinating responses across government relations, finance, legal, and program teams required significant manual effort. Information spread across tracking tools, emails, and manual follow-up slowed reviews, and finance staff needed to assess costs early enough to inform timely responses.",
     solution: [
-      "Built on the Enabled Analytics Legislative Tracking Accelerator to reduce development time and cost",
+      "Building on Salesforce legislative tracking functionality developed for previous government implementations, Enabled Analytics adapted and extended the solution to support the agency's legislative review and reporting requirements.",
       "Scheduled integration with a legislative information service brings bill information into a shared workflow",
       "Rule-based assignments route reviews to government relations, finance, legal, and program teams",
       "Multi-level approvals, notifications, and shared bill records for bill analyses and fiscal notes",
@@ -407,13 +407,13 @@ export const caseStudiesBySector = (sector: Sector) => caseStudies.filter((c) =>
  */
 export const publicSectorFocusAreas = ["Grants Management", "Legislative Tracking", "Health and Human Services"]
 
-/** Group a sector's studies into its focus areas (in the given order) plus "More client work" for the rest. */
-export function groupByFocusArea(sector: Sector, order: string[] = []) {
+/** Group a sector's studies into its focus areas (in the given order) plus `restTitle` for the rest. */
+export function groupByFocusArea(sector: Sector, order: string[] = [], restTitle = "More client work") {
   const studies = caseStudiesBySector(sector)
   const areas = Array.from(new Set([...order, ...studies.map((c) => c.solutionArea).filter((a): a is string => !!a)]))
   const groups = areas.map((title) => ({ title, items: studies.filter((c) => c.solutionArea === title) })).filter((g) => g.items.length > 0)
   const rest = studies.filter((c) => !c.solutionArea)
-  return rest.length ? [...groups, { title: "More client work", items: rest }] : groups
+  return rest.length ? [...groups, { title: restTitle, items: rest }] : groups
 }
 
 export const caseIndustries = Array.from(new Set(caseStudies.map((c) => c.industry)))
