@@ -9,6 +9,8 @@
 
 /** Enabled Analytics consulting listing and the Discover Cloud app listing (supplied 2026-11-02). */
 export const APPEXCHANGE_LISTING = "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000IrGSWUA3"
+/** The consulting listing opened on its Reviews tab (Jira EW-23; the ticket's chatgpt.com tracking tag left off). */
+export const APPEXCHANGE_REVIEWS = `${APPEXCHANGE_LISTING}&tab=r`
 export const DISCOVER_CLOUD_LISTING = "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000IrHK0UAN"
 
 export type TrustItem = {
@@ -29,7 +31,7 @@ export const trustItems: TrustItem[] = [
   // Confirmed by Enabled Analytics (2026-10-28). Links to AppExchange per the 2026-11-02 feedback.
   { kind: "partner", label: "Salesforce", value: "Summit Partner", detail: "Highest Salesforce consulting partner tier", href: APPEXCHANGE_LISTING, cta: "View on AppExchange", verified: true, credibility: true },
   { kind: "partner", label: "Salesforce", value: "ISV Partner", detail: "Builder of Discover Cloud", href: "/products", verified: true },
-  { kind: "rating", label: "AppExchange", value: "4.95 / 5", detail: "Verified customer rating on Salesforce AppExchange", href: APPEXCHANGE_LISTING, cta: "View on AppExchange", verified: true, credibility: true },
+  { kind: "rating", label: "AppExchange", value: "4.95 / 5", detail: "Verified customer rating on Salesforce AppExchange", href: APPEXCHANGE_REVIEWS, cta: "View on AppExchange", verified: true, credibility: true },
   // TODO(EA): link to the Salesforce Trailblazer / Partner Finder profile.
   { kind: "certs", label: "Certified team", value: "500+", detail: "Verified Salesforce certifications", verified: true, credibility: true },
   // TODO(EA): add Clutch / G2 profile URLs + rating, then set verified: true.
