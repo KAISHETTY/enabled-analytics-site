@@ -20,13 +20,15 @@ export type SpecialtyPage = {
   metaDescription: string
   /** Case study focus area in lib/case-studies.ts. */
   focusArea: string
-  /** Which illustrated product panels to show. */
+  /** Card icon on the Public Sector page. (The illustrated product panels were removed per Lisa, 17 Dec 2026: they could be mistaken for the real product.) */
   visual: "grants" | "legislative"
-  hero: { eyebrow: string; title: string; lead: string; visual: string }
+  hero: { eyebrow: string; title: string; lead: string }
+  /** Label for the hero and closing buttons; defaults to "Request a demo". */
+  cta?: string
   challenge: { title: string; items: { title: string; text: string }[] }
   solution: { title: string; items: SolutionCard[] }
-  /** Without `title` the section is headed "Why Enabled Analytics"; without `visual` the points sit in a row, no illustration. */
-  why: { title?: string; items: { title: string; text: string }[]; visual?: string }
+  /** Without `title` the section is headed "Why Enabled Analytics". */
+  why: { title?: string; items: { title: string; text: string }[] }
   caseStudies: { title: string; slugs: { slug: string; label: string }[] }
   closing: string
 }
@@ -45,7 +47,6 @@ export const grantsManagement: SpecialtyPage = {
     eyebrow: "Grants Management Application for State and Local Governments",
     title: "More time working with your grantees. Less time tracking what's due.",
     lead: "Enabled Analytics helps state and local government agencies design, implement, and modernize Salesforce grants management solutions. From application intake and reviews to awards, reporting, and closeout, we help organizations simplify administration, connect processes, and improve visibility across grant programs.",
-    visual: "A grant record showing its payment schedule, required reports and funding source balance",
   },
   challenge: {
     title: "Each award brings its own requirements. Tracking them shouldn't depend on spreadsheets.",
@@ -100,7 +101,6 @@ export const legislativeTracking: SpecialtyPage = {
     eyebrow: "Legislative Tracking Application for Government Agencies",
     title: "More time shaping your agency's response. Less time coordinating it.",
     lead: "A Salesforce application that takes each bill from first alert to final response, routing it to the reviewers, fiscal staff, and approvers involved. Delivered faster with our pre-built accelerator.",
-    visual: "A bill record showing its versions, routing status and fiscal impact",
   },
   challenge: {
     title: "Session moves fast. Your review process shouldn't run on email.",
@@ -131,7 +131,6 @@ export const legislativeTracking: SpecialtyPage = {
       { title: "Faster, lower-cost delivery", text: "Our accelerator comes with the most common capabilities pre-built." },
       { title: "Proven at large state agencies", text: "Refined across multiple implementations." },
     ],
-    visual: "Workloads, status and overdue actions for a legislative team",
   },
   caseStudies: {
     title: "How other agencies put it to work.",

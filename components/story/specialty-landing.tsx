@@ -10,8 +10,7 @@ import { SectionHeading } from "@/components/ea/section-heading"
 import { CTABanner } from "@/components/ea/cta-banner"
 import { DynamicIcon } from "@/components/ea/icon"
 import { ArrowIcon, Button } from "@/components/ea/button"
-import { RevealGroup, RevealItem, SwingIn } from "@/components/ea/reveal"
-import { BillRecordPanel, GrantRecordPanel, GrantsDashboardPanel, LegislativeDashboardPanel } from "@/components/story/product-panels"
+import { RevealGroup, RevealItem } from "@/components/ea/reveal"
 import { JsonLd } from "@/components/seo/json-ld"
 
 /** Card art for each case study (the mockup's image slots), by the client's line of work. */
@@ -54,16 +53,15 @@ function SiblingNav({ current }: { current: SpecialtyPage }) {
 export function SpecialtyLanding({ page }: { page: SpecialtyPage }) {
   const studies = page.caseStudies.slugs.map((s) => ({ ...s, c: getCaseStudy(s.slug) }))
   if (studies.some((s) => !s.c)) notFound()
-  const HeroVisual = page.visual === "grants" ? GrantRecordPanel : BillRecordPanel
-  const WhyVisual = page.visual === "grants" ? GrantsDashboardPanel : LegislativeDashboardPanel
+  const cta = page.cta ?? "Request a demo"
 
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-50/70 to-white pt-32 pb-16 md:pt-40 md:pb-24">
         <HeroBackdrop />
-        <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+        <div className="container-page relative">
+          <div className="max-w-4xl">
             <Breadcrumbs items={[{ label: "Industries", href: "/industries" }, { label: "Public Sector", href: "/industries/public-sector" }, { label: page.label }]} className="mb-6" />
             <p className="eyebrow mb-4 animate-in fade-in duration-500 fill-mode-both">{page.hero.eyebrow}</p>
             <h1 className="text-[2.25rem] leading-[1.08] font-extrabold sm:text-5xl lg:text-[3.25rem]">
@@ -74,15 +72,12 @@ export function SpecialtyLanding({ page }: { page: SpecialtyPage }) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/contact" size="lg">
-                Request a demo <ArrowIcon />
+                {cta} <ArrowIcon />
               </Button>
               <Button href="#case-studies" size="lg" variant="secondary">
                 Read the case studies
               </Button>
             </div>
-          </div>
-          <div className="animate-in fill-mode-both duration-1000 fade-in zoom-in-95" style={{ animationDelay: "200ms" }}>
-            <HeroVisual caption={page.hero.visual} />
           </div>
         </div>
       </section>
@@ -124,36 +119,15 @@ export function SpecialtyLanding({ page }: { page: SpecialtyPage }) {
 
       {/* Why Enabled Analytics */}
       <Section>
-        {page.why.visual ? (
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeading index="03" eyebrow="Why Enabled Analytics" title={page.why.title ?? "Why Enabled Analytics"} className="mb-8 md:mb-10" />
-              <RevealGroup as="ul" className="border-b border-ink/80">
-                {page.why.items.map((w) => (
-                  <RevealItem as="li" key={w.title} className="border-t border-ink/80 py-5">
-                    <h3 className="text-lg font-bold">{w.title}</h3>
-                    <p className="mt-1.5 leading-relaxed text-ink-muted">{w.text}</p>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-            </div>
-            <SwingIn from="right">
-              <WhyVisual caption={page.why.visual} />
-            </SwingIn>
-          </div>
-        ) : (
-          <>
-            {page.why.title ? <SectionHeading index="03" eyebrow="Why Enabled Analytics" title={page.why.title} /> : <SectionHeading index="03" title="Why Enabled Analytics" />}
-            <RevealGroup as="ul" className="grid gap-x-10 md:grid-cols-3">
-              {page.why.items.map((w) => (
-                <RevealItem as="li" key={w.title} className="border-t-2 border-ink/80 py-6">
-                  <h3 className="text-xl leading-snug font-bold">{w.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink-muted">{w.text}</p>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </>
-        )}
+        {page.why.title ? <SectionHeading index="03" eyebrow="Why Enabled Analytics" title={page.why.title} /> : <SectionHeading index="03" title="Why Enabled Analytics" />}
+        <RevealGroup as="ul" className="grid gap-x-10 md:grid-cols-3">
+          {page.why.items.map((w) => (
+            <RevealItem as="li" key={w.title} className="border-t-2 border-ink/80 py-6">
+              <h3 className="text-xl leading-snug font-bold">{w.title}</h3>
+              <p className="mt-2 leading-relaxed text-ink-muted">{w.text}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </Section>
 
       {/* Case studies */}
@@ -181,7 +155,7 @@ export function SpecialtyLanding({ page }: { page: SpecialtyPage }) {
         </RevealGroup>
       </Section>
 
-      <CTABanner eyebrow="Request a demo" title={page.closing} primary={{ label: "Request a demo", href: "/contact" }} />
+      <CTABanner eyebrow={page.cta ? "Get in touch" : "Request a demo"} title={page.closing} primary={{ label: cta, href: "/contact" }} />
 
       <JsonLd
         data={{
