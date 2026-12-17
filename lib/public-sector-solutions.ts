@@ -6,6 +6,7 @@
  * and LegTracking_Landing Page_Copy_FINAL.docx. Layout follows Mike's mockups in the same folders.
  * Grants Management was then revised per Jira EW-21 (16 Dec 2026): new introduction, unsupported
  * security and AI claims removed, new "Why Enabled Analytics" points without the illustration.
+ * Legislative Tracking revised the same way per Jira EW-22 (17 Dec 2026), with its own button label.
  */
 export type SolutionCard = { title: string; text: string; icon: string }
 
@@ -94,42 +95,43 @@ export const legislativeTracking: SpecialtyPage = {
   navText: "Every bill from first alert to approved response.",
   metaTitle: "Legislative Tracking Application for Government Agencies",
   metaDescription:
-    "A Salesforce application that takes each bill from first alert to final response, routing it to the reviewers, fiscal staff, and approvers involved. Delivered faster with our pre-built accelerator.",
+    "Enabled Analytics helps government agencies implement and modernize Salesforce solutions for legislative tracking, bill analysis, fiscal impact assessments, and approval workflows. We connect legislative information with agency processes to help teams coordinate reviews, track deadlines, and prepare informed responses.",
   focusArea: "Legislative Tracking",
   visual: "legislative",
   hero: {
     eyebrow: "Legislative Tracking Application for Government Agencies",
     title: "More time shaping your agency's response. Less time coordinating it.",
-    lead: "A Salesforce application that takes each bill from first alert to final response, routing it to the reviewers, fiscal staff, and approvers involved. Delivered faster with our pre-built accelerator.",
+    lead: "Enabled Analytics helps government agencies implement and modernize Salesforce solutions for legislative tracking, bill analysis, fiscal impact assessments, and approval workflows. We connect legislative information with agency processes to help teams coordinate reviews, track deadlines, and prepare informed responses.",
   },
+  cta: "Discuss Your Legislative Tracking Needs",
   challenge: {
     title: "Session moves fast. Your review process shouldn't run on email.",
     items: [
       { title: "Alerts aren't assignments", text: "Your legislative alerts flag the bills that matter, but turning each one into an assigned review still happens by hand." },
       { title: "Status that's hard to keep current", text: "Your reviews, approvals and deadlines are spread across email and spreadsheets that depend on manual updates." },
       { title: "Bills that change as they move", text: "Each new version can need its own analysis, connected to the ones before it." },
-      { title: "Fiscal timelines that compress", text: "Your cost estimates normally take several days, but can be needed almost overnight as session advances." },
+      { title: "Fiscal timelines that compress", text: "Tight legislative deadlines can leave limited time for teams to assess program impacts, estimate costs, and coordinate fiscal responses." },
     ],
   },
   solution: {
     title: "The right path for every bill, from intake to approved response.",
     items: [
-      { icon: "database", title: "Legislative data integration", text: "Bills, versions, status and actions from your legislative data provider, by API or file transfer." },
-      { icon: "git", title: "Dynamic, multi-step routing", text: "Conditional, sequential or parallel paths for assignments, reviews, fiscal estimates and response tasks, with optional notifications at each step." },
-      { icon: "layers", title: "Version-aware bill records", text: "Related versions grouped together, each with its own review, analysis and fiscal estimates." },
-      { icon: "history", title: "Bill history across sessions", text: "Related bills from earlier sessions linked to current ones by your agency's rules, with past analyses on hand." },
-      { icon: "checkcircle", title: "Flexible approvals", text: "Single or multi-step approvals that follow your agency's lines of authority, with backup coverage so nothing stalls." },
-      { icon: "chart", title: "Customizable dashboards", text: "Workloads, status and overdue actions, tailored to each team and to leadership." },
-      { icon: "shieldcheck", title: "Government-grade security", text: "U.S.-based hosting and support, role-based access, encryption at rest and in transit, and FedRAMP-authorized cloud infrastructure." },
-      { icon: "sparkles", title: "AI agents and skills", text: "AI assistance built into your legislative workflow, set up for the work your agency needs it to do." },
+      { icon: "database", title: "Legislative Data Integration", text: "Connect bill information, updates, and versions from legislative data sources through supported integrations or file feeds." },
+      { icon: "git", title: "Assignment & Review Routing", text: "Route bills to appropriate teams for review, impact assessment, and follow-up based on agency workflows." },
+      { icon: "layers", title: "Bill & Version Tracking", text: "Organize legislative bills and versions while maintaining relevant analysis and review information." },
+      { icon: "history", title: "Historical Bill Research", text: "Provide access to prior-session bill information and analyses where historical data is available." },
+      { icon: "calculator", title: "Fiscal Impact & Notes", text: "Support fiscal impact assessments, cost estimates, and preparation of fiscal notes aligned with agency requirements." },
+      { icon: "checkcircle", title: "Approval Workflows", text: "Configure review and approval steps that reflect agency responsibilities and decision-making processes." },
+      { icon: "chart", title: "Dashboards & Reporting", text: "Provide visibility into bill assignments, review status, deadlines, workloads, and legislative impacts." },
+      { icon: "shieldcheck", title: "Security & Access Controls", text: "Configure Salesforce permissions and access based on agency roles and security requirements." },
     ],
   },
   why: {
-    title: "Pre-built to start fast. Configured to fit your process.",
+    title: "Legislative experience backed by Salesforce expertise",
     items: [
-      { title: "No workarounds needed", text: "Off-the-shelf tools often force your process to fit the tool. This application is tailored to your agency's workflows and fully customizable, so teams don't have to change how they work." },
-      { title: "Faster, lower-cost delivery", text: "Our accelerator comes with the most common capabilities pre-built." },
-      { title: "Proven at large state agencies", text: "Refined across multiple implementations." },
+      { title: "Experience with Government Workflows", text: "Our experience includes legislative tracking and fiscal analysis solutions for state agencies across transportation, public safety, and education." },
+      { title: "Solutions Designed Around Agency Needs", text: "We work with agencies to design Salesforce solutions that support their legislative review processes, organizational structures, approval requirements, and reporting needs." },
+      { title: "Salesforce Engineering & Integration", text: "Our teams combine solution architecture, development, integration, and workflow automation expertise to support legislative operations and existing agency systems." },
     ],
   },
   caseStudies: {
