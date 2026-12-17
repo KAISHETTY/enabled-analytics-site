@@ -5,8 +5,8 @@ export const INTRO_KEY = "ea-intro-seen"
  * if it does, lifts the curtain on a fixed 1.25s timer from that moment, so the
  * intro never waits for React to hydrate. Returning visitors (this session) and
  * reduced-motion users skip it. While it plays, `html.intro-playing` pauses the
- * page's entrance animations so the header → title choreography (and the hero
- * longhorn) start the moment the curtain lifts (TO TOP).
+ * page's entrance animations so the header → title choreography
+ * starts the moment the curtain lifts (TO TOP).
  */
 export const introBootScript = `try{var d=document.documentElement,s=sessionStorage.getItem("${INTRO_KEY}"),r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!s&&!r){d.classList.add("intro-playing");sessionStorage.setItem("${INTRO_KEY}","1");setTimeout(function(){d.classList.remove("intro-playing")},1250)}else{d.classList.add("intro-skip")}}catch(e){document.documentElement.classList.add("intro-skip")}`
 

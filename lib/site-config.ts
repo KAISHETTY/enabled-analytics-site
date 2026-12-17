@@ -1,9 +1,11 @@
 import { howWeDeliver, industryLinks, offerings } from "@/lib/offerings"
+import { publicSectorSolutions } from "@/lib/public-sector-solutions"
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.enabledanalytics.com").replace(/\/$/, "")
 
-export type NavLink = { label: string; href: string; description?: string }
-/** The waving-longhorn card beside each menu's links. */
+/** `children` are sub-pages shown indented under their parent (e.g. Public Sector › Grants Management, Jira EW-8). */
+export type NavLink = { label: string; href: string; description?: string; children?: NavLink[] }
+/** The sky card (summit illustration) beside each menu's links. */
 export type NavFeature = { kicker: string; title: string; cta?: string; href?: string }
 export type NavItem = { label: string; href?: string; children?: NavLink[]; feature?: NavFeature }
 
@@ -22,7 +24,12 @@ export const mainNav: NavItem[] = [
     label: "Industries",
     href: "/industries",
     children: [
-      ...industryLinks.map((l) => ({ label: l.title, href: l.href, description: l.text })),
+      ...industryLinks.map((l) => ({
+        label: l.title,
+        href: l.href,
+        description: l.text,
+        children: l.slug === "public-sector" ? publicSectorSolutions.map((p) => ({ label: p.label, href: p.href, description: p.navText })) : undefined,
+      })),
     ],
     feature: { kicker: "Industries", title: "Industry expertise that strengthens delivery", cta: "Explore Our Industries", href: "/industries" },
   },
@@ -49,7 +56,7 @@ export const mainNav: NavItem[] = [
     href: "/about",
     children: [
       { label: "Company", href: "/about", description: "Our story, history and locations." },
-      { label: "Leadership", href: "/team", description: "Co-Founders and Executive Team." },
+      { label: "Leadership", href: "/team", description: "Executive Leadership and Senior Leadership." },
       { label: "Partners", href: "/partners", description: "Salesforce and Carahsoft." },
       { label: "Careers", href: "/careers", description: "No open roles at the moment." },
     ],

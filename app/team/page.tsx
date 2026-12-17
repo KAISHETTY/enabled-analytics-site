@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { about, team } from "@/lib/content"
+import { team } from "@/lib/content"
 import { siteUrl } from "@/lib/site-config"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
@@ -11,14 +11,14 @@ import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = {
   title: "Leadership",
-  description: "Meet the Co-Founders and Executive Team of Enabled Analytics.",
+  description: "Meet the Executive Leadership and Senior Leadership of Enabled Analytics.",
   alternates: { canonical: "/team" },
 }
 
 export default function TeamPage() {
   return (
     <>
-      <PageHero eyebrow="Leadership" title="Meet the people behind Enabled Analytics" lead={about.culture.body[0]} crumbs={[{ label: "About", href: "/about" }, { label: "Leadership" }]} />
+      <PageHero eyebrow="Leadership" title="Meet the people behind Enabled Analytics" lead="Our leadership team brings together Salesforce expertise, industry experience, and a commitment to helping clients solve complex business challenges. Together, they guide our strategy, technology, and delivery practices." crumbs={[{ label: "About", href: "/about" }, { label: "Leadership" }]} />
 
       {team.groups.map((g, gi) => (
         <Section key={g.title} tone={gi % 2 === 0 ? "white" : "tint"}>

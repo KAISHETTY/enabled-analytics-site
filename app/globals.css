@@ -83,6 +83,7 @@
   --animate-caret: caret 1s steps(1) infinite;
   --animate-drift-card: drift-card 14s ease-in-out infinite alternate;
   --animate-nudge: nudge 1.6s ease-in-out infinite;
+  --animate-flag: flag-wave 3.2s ease-in-out infinite;
 
   @keyframes marquee {
     from {
@@ -124,6 +125,15 @@
     }
     to {
       transform: translateX(-140px);
+    }
+  }
+  @keyframes flag-wave {
+    0%,
+    100% {
+      transform: skewY(0deg) scaleX(1);
+    }
+    50% {
+      transform: skewY(-4deg) scaleX(0.94);
     }
   }
   @keyframes nudge {
@@ -362,3 +372,17 @@ html[data-consent] .cookie-banner {
   }
 }
 
+
+/* Summit illustration (replaces the longhorn mascot, Dec 2026): the trail draws itself up to the flag. */
+@keyframes summit-trail {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.summit-trail {
+  stroke-dasharray: 520;
+  animation: summit-trail 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}

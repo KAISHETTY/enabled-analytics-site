@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/services/how-we-deliver", 0.8, "monthly"],
     ["/industries", 0.9, "monthly"],
     ["/industries/public-sector", 0.9, "monthly"],
+    ["/industries/public-sector/grants-management", 0.8, "monthly"],
+    ["/industries/public-sector/legislative-tracking", 0.8, "monthly"],
     ["/industries/telecommunications", 0.9, "monthly"],
     ["/industries/commercial", 0.9, "monthly"],
     ["/clients", 0.8, "monthly"],

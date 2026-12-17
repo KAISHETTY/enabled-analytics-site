@@ -12,41 +12,22 @@ import { site } from "@/lib/content"
 import { ArrowIcon, Button } from "@/components/ea/button"
 import { SearchButton } from "@/components/layout/search"
 import { Cloud } from "@/components/motion/sky-scene"
-import { HeroMascot } from "@/components/story/hero-mascot"
+import { SummitScene } from "@/components/story/summit-scene"
 
 function isActive(pathname: string, item: NavItem) {
   if (item.href && (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))) return true
   return item.children?.some((c) => pathname.startsWith(c.href.split("#")[0])) ?? false
 }
 
-/** Stacked-alpha longhorn clip; menus start straight in his waving loop. */
-const MASCOT = { src: "/videos/longhorn-hero.mp4", srcSmall: "/videos/longhorn-hero-sm.mp4", poster: "/images/mascot/longhorn-hero-poster.webp", width: 734, height: 600, loopStart: 14.708 }
-
 const DEFAULT_FEATURE: NavFeature = { kicker: "Contact Us", title: "Talk to a Salesforce expert", cta: "Get in touch", href: "/contact" }
 
-/** The longhorn waving his flag from a cloud, straight into his loop. */
-function WavingLonghorn({ className }: { className?: string }) {
-  return (
-    <HeroMascot
-      src={MASCOT.src}
-      srcSmall={MASCOT.srcSmall}
-      poster={MASCOT.poster}
-      width={MASCOT.width}
-      height={MASCOT.height}
-      loopStart={MASCOT.loopStart}
-      startAt={MASCOT.loopStart}
-      waitForIntro={false}
-      foreground={
-        <div aria-hidden="true" className="absolute -bottom-[6%] left-[6%] w-[88%] origin-bottom scale-y-[0.32]">
-          <Cloud className="w-full" />
-        </div>
-      }
-      className={className}
-    />
-  )
+/** The summit illustration that replaced the longhorn mascot (leadership, Dec 2026). */
+function MenuSummit({ className }: { className?: string }) {
+  const id = React.useId()
+  return <SummitScene id={`menu${id}`} className={className} />
 }
 
-/** Sky card beside each mega menu: the longhorn waves his flag from a cloud above the menu's call to action. */
+/** Sky card beside each mega menu: the menu's call to action above the summit illustration. */
 function FeaturePanel({ feature }: { feature: NavFeature }) {
   const cls = "group/fp relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl bg-gradient-to-b from-brand-100 via-brand-50 to-white p-5 ring-1 ring-brand-100"
   const body = (
@@ -60,10 +41,10 @@ function FeaturePanel({ feature }: { feature: NavFeature }) {
           {feature.cta} <ArrowIcon className="transition-transform group-hover/fp:translate-x-0.5" />
         </span>
       )}
-      <WavingLonghorn className="relative -mx-2 mt-auto -mb-3" />
+      <MenuSummit className="relative -mx-5 mt-auto -mb-5 w-[calc(100%+2.5rem)] max-w-none" />
     </>
   )
-  // Without an `href` the card is just the message and the waving longhorn.
+  // Without an `href` the card is just the message and the illustration.
   return feature.href ? (
     <NM.Link asChild>
       <Link href={feature.href} className={cls}>
@@ -120,6 +101,21 @@ function DesktopNav({ pathname }: { pathname: string }) {
                               <ArrowIcon className="size-3.5 shrink-0 -translate-x-1 opacity-0 transition-all group-hover/nl:translate-x-0 group-hover/nl:opacity-100" />
                             </Link>
                           </NM.Link>
+                          {/* Sub-pages (e.g. Public Sector › Grants Management), indented under their parent. */}
+                          {c.children && (
+                            <ul className="mb-1 ml-5 border-l border-brand-100 pl-2">
+                              {c.children.map((g) => (
+                                <li key={g.href}>
+                                  <NM.Link asChild active={pathname === g.href}>
+                                    <Link href={g.href} className="group/nl flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-[0.9rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:bg-brand-50 data-[active]:bg-brand-50 data-[active]:text-brand-700">
+                                      {g.label}
+                                      <ArrowIcon className="size-3 shrink-0 -translate-x-1 opacity-0 transition-all group-hover/nl:translate-x-0 group-hover/nl:opacity-100" />
+                                    </Link>
+                                  </NM.Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -135,7 +131,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
   )
 }
 
-/** Phone menu's sky card: the longhorn waves beside the open section's call to action. */
+/** Phone menu's sky card: the summit illustration beside the open section's call to action. */
 function MobileFeature({ feature }: { feature: NavFeature }) {
   const Card = feature.href ? Link : "div"
   return (
@@ -150,7 +146,7 @@ function MobileFeature({ feature }: { feature: NavFeature }) {
           </span>
         )}
       </span>
-      <WavingLonghorn className="-mr-2 w-[46%] shrink-0" />
+      <MenuSummit className="-mr-4 w-[48%] shrink-0 self-end" />
     </Card>
   )
 }
@@ -216,6 +212,17 @@ function MobileNav({ pathname }: { pathname: string }) {
                             <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className="flex min-h-11 items-center rounded-lg px-3 text-ink-muted hover:bg-brand-50 hover:text-brand-700 aria-[current=page]:text-brand-700">
                               {c.label}
                             </Link>
+                            {c.children && (
+                              <ul className="ml-4 border-l border-brand-100 pl-2">
+                                {c.children.map((g) => (
+                                  <li key={g.href}>
+                                    <Link href={g.href} aria-current={pathname === g.href ? "page" : undefined} className="flex min-h-11 items-center rounded-lg px-3 text-[0.95rem] text-ink-muted hover:bg-brand-50 hover:text-brand-700 aria-[current=page]:text-brand-700">
+                                      {g.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>

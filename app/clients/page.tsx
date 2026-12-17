@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { overview } from "@/lib/overview"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
 import { SectionHeading } from "@/components/ea/section-heading"
@@ -24,7 +23,7 @@ const PAGES = [
 export default function ClientsPage() {
   return (
     <>
-      <PageHero eyebrow="Client Success" title="Trusted by organizations that can’t afford to get it wrong" lead={overview.positioning} crumbs={[{ label: "Client Success" }, { label: "Clients" }]} image={{ src: "/images/photos/client-call.webp", alt: "A consultant on a video call with a client team" }}>
+      <PageHero eyebrow="Client Success" title="Trusted by organizations that can’t afford to get it wrong" lead="Enabled Analytics is a Salesforce Summit Consulting Partner with experience delivering Salesforce solutions for public sector and commercial organizations. Our teams bring industry knowledge and technical expertise to help clients implement, modernize, and optimize their Salesforce environments." crumbs={[{ label: "Client Success" }, { label: "Clients" }]} image={{ src: "/images/photos/client-call.webp", alt: "A consultant on a video call with a client team" }}>
         <Button href="/case-studies" size="lg">
           Case Studies <ArrowIcon />
         </Button>

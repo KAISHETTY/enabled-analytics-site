@@ -49,7 +49,7 @@ export default function ServicesPage() {
           <div className="max-w-2xl">
             <p className="eyebrow">03 · Our approach</p>
             <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-extrabold">One connected delivery model</h2>
-            <p className="mt-3 text-lg leading-relaxed">{howWeDeliver.heroLead}</p>
+            <p className="mt-3 text-lg leading-relaxed">{v.approachBody}</p>
             <p className="mt-3 leading-relaxed">
               Looking for a specific Salesforce Cloud or Data 360?{" "}
               <Link href="/expertise" className="font-semibold text-brand-700 underline underline-offset-4">

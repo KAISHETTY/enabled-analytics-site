@@ -1,18 +1,14 @@
 import type { Metadata } from "next"
-import { Check } from "lucide-react"
-import { caseStudiesBySector } from "@/lib/case-studies"
-import { industryExpertise } from "@/lib/overview"
+import { getCaseStudy } from "@/lib/case-studies"
 import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
 import { SectionHeading } from "@/components/ea/section-heading"
 import { FeatureGrid } from "@/components/ea/feature-grid"
 import { DynamicIcon } from "@/components/ea/icon"
 import { CTABanner } from "@/components/ea/cta-banner"
-import { RevealGroup, RevealItem, SwingIn } from "@/components/ea/reveal"
+import { Reveal, RevealGroup, RevealItem, SwingIn } from "@/components/ea/reveal"
 import { ArrowIcon, Button } from "@/components/ea/button"
 import { CaseStudyCard } from "@/components/story/case-study-card"
-import { ImageBand } from "@/components/story/image-band"
-import { ChipRow } from "@/components/story/offering-page"
 
 export const metadata: Metadata = {
   title: "Commercial: Connected Customer and Business Operations",
@@ -20,16 +16,34 @@ export const metadata: Metadata = {
   alternates: { canonical: "/industries/commercial" },
 }
 
+// Card copy per Jira EW-28 (17 Dec 2026).
 const WORKFLOWS = [
-  { title: "Sales", icon: "trending" },
-  { title: "Customer service", icon: "headset" },
-  { title: "Data + integration", icon: "cable" },
-  { title: "Operations", icon: "layers" },
+  { title: "Sales", text: "Support sales processes, customer relationships, opportunity management, quoting, and reporting through Salesforce.", icon: "trending" },
+  { title: "Customer Service", text: "Help service teams manage customer inquiries, cases, and service workflows with connected information and processes.", icon: "headset" },
+  { title: "Data & Integration", text: "Connect Salesforce with existing business systems and data sources to improve information flow and reduce manual processes.", icon: "cable" },
+  { title: "Business Operations", text: "Design and improve workflows that support approvals, coordination, reporting, and everyday business activities.", icon: "layers" },
 ]
 
-/** The deck's commercial verticals (Telecom and Public Sector have their own Industries pages). */
-const VERTICALS = industryExpertise.filter((i) => !["telecom", "public-sector"].includes(i.slug))
-const STUDIES = caseStudiesBySector("Commercial").filter((c) => c.industry !== "Communications")
+const VERTICALS = [
+  { slug: "manufacturing", title: "Manufacturing", icon: "factory", text: "Help manufacturers connect sales, quoting, order management, and customer service processes with Salesforce and existing enterprise systems. Improve visibility and reduce manual handoffs across business operations." },
+  { slug: "retail", title: "Retail & Consumer Goods", icon: "shopping", text: "Support customer engagement, sales operations, marketing, and service processes through connected Salesforce solutions. Help teams improve access to customer information and coordinate activities across channels." },
+  { slug: "services", title: "Professional Services", icon: "briefcase", text: "Connect customer relationships, sales opportunities, service activities, and operational workflows. Support better visibility into business processes through Salesforce automation, reporting, and integrations." },
+  { slug: "financial-services", title: "Financial & Insurance Services", icon: "landmark", text: "Help organizations manage customer relationships, service processes, data, and reporting through Salesforce solutions tailored to their operational and security requirements." },
+]
+
+const VALUE = [
+  { title: "Connected Systems", text: "Integrate Salesforce with business applications and data sources to support connected operations.", icon: "cable" },
+  { title: "Practical Automation", text: "Simplify repetitive tasks and improve workflows using appropriate Salesforce capabilities.", icon: "zap" },
+  { title: "Scalable & Maintainable Design", text: "Design solutions that can adapt to changing business and technical requirements.", icon: "layers" },
+  { title: "Ongoing Expertise", text: "Provide technical guidance, Salesforce support, and enhancements as part of ongoing engagements.", icon: "headset" },
+]
+
+/** One Manufacturing, one Professional Services and one Consumer Goods study (EW-28). */
+const STUDIES = ["manufacturing-implementation-risk", "professional-services-ahead-of-schedule", "consumer-goods-consistent-delivery"].map((slug) => {
+  const c = getCaseStudy(slug)
+  if (!c) throw new Error(`Missing case study: ${slug}`)
+  return c
+})
 
 export default function CommercialPage() {
   return (
@@ -64,29 +78,16 @@ export default function CommercialPage() {
                   </span>
                   <h3 className="text-2xl font-extrabold">{ind.title}</h3>
                 </div>
-                <ul className="relative mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                  {ind.points.map((pt) => (
-                    <li key={pt} className="flex gap-2.5 text-[0.9375rem]">
-                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-600" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
+                <p className="relative mt-5 leading-relaxed">{ind.text}</p>
               </article>
             </SwingIn>
           ))}
         </div>
       </Section>
 
-      <Section className="pb-0 md:pb-0">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <SectionHeading index="03" eyebrow="How we deliver value" title="Engineered to last" className="mb-0 md:mb-0" />
-          <ChipRow items={["Connected systems", "Practical automation", "Scalable design", "Long-term support"]} />
-        </div>
-      </Section>
-
       <Section>
-        <ImageBand src="/images/photos/commercial-office.webp" alt="Teams collaborating around analytics dashboards in a modern open-plan office" kicker="Commercial" caption="Sales, service and data working as one" />
+        <SectionHeading index="03" eyebrow="How we deliver value" title="Engineered to last" />
+        <FeatureGrid items={VALUE} columns={4} />
       </Section>
 
       <Section id="experience" tone="tint" className="scroll-mt-20">
@@ -98,6 +99,11 @@ export default function CommercialPage() {
             </RevealItem>
           ))}
         </RevealGroup>
+        <Reveal className="mt-10 flex justify-center">
+          <Button href="/case-studies#commercial" size="lg">
+            View All Commercial Case Studies <ArrowIcon />
+          </Button>
+        </Reveal>
       </Section>
 
       <CTABanner title="Start a conversation" lead="Tell us about your project in brief and we’ll connect you to one of our specialists." primary={{ label: "Contact Us", href: "/contact" }} />
