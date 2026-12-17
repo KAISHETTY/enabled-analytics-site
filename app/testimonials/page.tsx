@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ea/hero"
 import { Section } from "@/components/ea/primitives"
 import { SectionHeading } from "@/components/ea/section-heading"
 import { StatsCounter } from "@/components/ea/stats-counter"
-import { TestimonialCard, TestimonialSlider } from "@/components/ea/testimonial-slider"
+import { TestimonialCard } from "@/components/ea/testimonial-slider"
 import { CTABanner } from "@/components/ea/cta-banner"
 import { Reveal } from "@/components/ea/reveal"
 
@@ -25,13 +25,9 @@ export default function TestimonialsPage() {
         </Reveal>
       </Section>
 
+      {/* Jira EW-24: the featured slider and the full list combined into one section. */}
       <Section tone="tint">
-        <SectionHeading index="01" eyebrow="Featured" title="Client stories" />
-        <TestimonialSlider items={testimonials.slice(0, 6)} />
-      </Section>
-
-      <Section>
-        <SectionHeading index="02" eyebrow="All testimonials" title="In their words" />
+        <SectionHeading index="01" eyebrow="Client testimonials" title="What Our Clients Say" />
         <div className="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid">
           {testimonials.map((t) => (
             <Reveal key={t.id}>
@@ -41,7 +37,7 @@ export default function TestimonialsPage() {
         </div>
       </Section>
 
-      <CTABanner title={home.cta.title} primary={home.cta.button} />
+      <CTABanner title="Let’s build on your Salesforce investment." lead="Talk with our team about your business needs and how Enabled Analytics can help." primary={home.cta.button} />
     </>
   )
 }
