@@ -91,7 +91,7 @@ export async function downloadHealthReport({ result, name, company }: { result: 
   doc.setDrawColor(221, 231, 243)
   doc.line(48, 780, W - 48, 780)
   doc.setFontSize(9)
-  doc.text("This self-assessment is an indicator, not an audit. info@enabledanalytics.com · 214 402 3125 · enabledanalytics.com", 48, 798)
+  doc.text("This self-assessment is an indicator, not an audit. info@enabledanalytics.com · 214-491-8246 · enabledanalytics.com", 48, 798)
 
   doc.save(`Org-Health-Report-${result.score}.pdf`)
 }

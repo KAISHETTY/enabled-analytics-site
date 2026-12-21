@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ea/reveal"
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Tell us about your project in brief and we’ll connect you to one of our Salesforce experts. Call 214 402 3125 or email info@enabledanalytics.com.",
+  description: "Tell us about your project in brief and we’ll connect you to one of our Salesforce experts. Call 214-491-8246 or email info@enabledanalytics.com.",
   alternates: { canonical: "/contact" },
 }
 
